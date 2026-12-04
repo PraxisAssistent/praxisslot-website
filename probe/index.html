@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://connect.facebook.net; connect-src 'self' https://www.facebook.com https://connect.facebook.net; img-src 'self' data: https://www.facebook.com; frame-src 'self' https://t0f97cc8a.emailsys1a.net; style-src 'self'; font-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none'" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta name="robots" content="noindex" />
+    <title>PraxisSlot: Terminvergabe für Privatpraxen</title>
+    <meta name="description" content="PraxisSlot vergibt die Termine Ihrer Privatpraxis und füllt abgesagte Zeit wieder auf. Ihre Patienten buchen selbst, Sie behandeln in Ruhe. Jetzt auf die Warteliste." />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="probe.css" />
+    <script src="consent.js" defer></script>
+    <script src="probe.js" defer></script>
+  </head>
+  <body data-event="">
+    <a class="ps-skip" href="#inhalt">Zum Inhalt springen</a>
+
+    <header class="ps-nav">
+      <div class="ps-nav__inner">
+        <a class="ps-logo" href="./" aria-label="PraxisSlot, Startseite">
+          <svg viewBox="0 0 48 48" aria-hidden="true">
+            <rect width="48" height="48" rx="12" fill="#22252A" />
+            <rect x="11" y="12" width="26" height="6" rx="3" fill="#FFFFFF" opacity="0.35" />
+            <rect x="11" y="21" width="10" height="6" rx="3" fill="#FFFFFF" />
+            <rect x="23" y="21" width="14" height="6" rx="3" fill="#B8D94A" />
+            <rect x="11" y="30" width="26" height="6" rx="3" fill="#FFFFFF" opacity="0.35" />
+          </svg>
+          <span>Praxis<span class="ps-logo__soft">Slot</span></span>
+        </a>
+        <a class="ps-btn ps-btn--small" href="#warteliste">Auf die Warteliste</a>
+      </div>
+    </header>
+
+    <main id="inhalt">
+      <!-- 1 Recognition: the same cancelled hour, two outcomes -->
+      <section class="ps-hero" aria-labelledby="hero-title">
+        <div class="ps-hero__copy">
+          <h1 id="hero-title" class="ps-hero__title">Abgesagt? <span class="ps-mark">Schon wieder belegt.</span></h1>
+          <p class="ps-hero__lead">PraxisSlot vergibt die Termine Ihrer Privatpraxis und füllt abgesagte Zeit wieder auf, während Sie behandeln.</p>
+          <div class="ps-hero__cta">
+            <a class="ps-btn ps-sweep" href="#warteliste"><span>Auf die Warteliste</span></a>
+            <p class="ps-micro">Kostenlos, nur mit Ihrer E-Mail-Adresse. Abmelden jederzeit.</p>
+          </div>
+        </div>
+
+        <figure class="ps-split" aria-label="Dieselbe Absage, zwei Ergebnisse">
+          <div class="ps-split__side ps-split__side--without">
+            <p class="ps-split__label">Ohne PraxisSlot</p>
+            <ol class="ps-day" aria-hidden="true">
+              <li class="ps-day__row"><span class="ps-day__time">9:00</span><span class="ps-slot ps-slot--booked">Behandlung</span></li>
+              <li class="ps-day__row ps-day__row--tall"><span class="ps-day__time">10:00</span><span class="ps-slot ps-slot--gap">Abgesagt. Leer.</span></li>
+              <li class="ps-day__row"><span class="ps-day__time">11:30</span><span class="ps-slot ps-slot--booked">Behandlung</span></li>
+            </ol>
+            <p class="ps-split__result">90 Minuten ohne Patient</p>
+          </div>
+          <div class="ps-split__divider" aria-hidden="true"></div>
+          <div class="ps-split__side ps-split__side--with">
+            <p class="ps-split__label">Mit PraxisSlot</p>
+            <ol class="ps-day" aria-hidden="true">
+              <li class="ps-day__row"><span class="ps-day__time">9:00</span><span class="ps-slot ps-slot--booked">Behandlung</span></li>
+              <li class="ps-day__row ps-day__row--tall ps-day__row--pair">
+                <span class="ps-day__time">10:00</span>
+                <span class="ps-slot ps-slot--filled">45 Min, von der Warteliste</span>
+                <span class="ps-slot ps-slot--filled">45 Min, früher gewünscht</span>
+              </li>
+              <li class="ps-day__row"><span class="ps-day__time">11:30</span><span class="ps-slot ps-slot--booked">Behandlung</span></li>
+            </ol>
+            <p class="ps-split__result">90 Minuten wieder belegt</p>
+          </div>
+          <figcaption class="ps-visually-hidden">Links bleibt eine abgesagte 90-Minuten-Behandlung leer. Rechts ist dieselbe Zeit mit zwei 45-Minuten-Terminen wieder belegt.</figcaption>
+        </figure>
+      </section>
+
+      <!-- 2 Tension: the reception work that piles up next to treating -->
+      <section class="ps-notes" aria-labelledby="notes-title">
+        <div class="ps-wrap">
+          <p class="ps-eyebrow">Kommt Ihnen das bekannt vor?</p>
+          <h2 id="notes-title" class="ps-h2">Ihr eigentlicher Beruf ist Behandeln. Der Rest des Tages sieht oft so aus.</h2>
+          <ul class="ps-notes__wall">
+            <li class="ps-note"><span class="ps-note__tab">8:12 Uhr</span><strong>Absage per Mail</strong><span>10 Uhr fällt aus. Die Stunde bleibt leer.</span></li>
+            <li class="ps-note"><span class="ps-note__tab">Zwischen zwei Patienten</span><strong>Rückruf</strong><span>wegen Terminwunsch. Wieder nur die Mailbox.</span></li>
+            <li class="ps-note"><span class="ps-note__tab">Mitten in der Behandlung</span><strong>Telefon klingelt</strong><span>Rangehen oder den Patienten verlieren?</span></li>
+            <li class="ps-note"><span class="ps-note__tab">Irgendwo auf dem Tisch</span><strong>Warteliste</strong><span>auf einem Zettel. Wer wollte noch mal früher?</span></li>
+            <li class="ps-note"><span class="ps-note__tab">21:40 Uhr</span><strong>WhatsApp</strong><span>„Geht bei Ihnen auch Donnerstag?“</span></li>
+            <li class="ps-note"><span class="ps-note__tab">Vor Feierabend</span><strong>Erinnerungen</strong><span>an alle Patienten für morgen schreiben.</span></li>
+          </ul>
+          <p class="ps-notes__closer"><strong>Sechs Aufgaben, und keine davon ist Behandeln.</strong> Eine Empfangskraft dafür kostet Geld. Ohne Empfangskraft kostet es Ihren Feierabend.</p>
+        </div>
+      </section>
+
+      <!-- 3 Quiet: one sentence, lots of air, before the peak -->
+      <section class="ps-statement" aria-label="Was eine Absage kostet">
+        <div class="ps-wrap ps-statement__inner">
+          <p class="ps-statement__text">Eine abgesagte Stunde ist nicht frei. <span>Sie ist verloren, wenn niemand sie neu vergibt.</span></p>
+          <figure class="ps-statement__photo">
+            <img
+              src="bilder/leere-stunde.jpg"
+              srcset="bilder/leere-stunde-600.jpg 600w, bilder/leere-stunde.jpg 900w"
+              sizes="(max-width: 960px) 90vw, 420px"
+              width="900"
+              height="1350"
+              loading="lazy"
+              decoding="async"
+              alt="Ein leerer Behandlungsraum am Vormittag. Die Liege ist frisch bezogen, die Uhr an der Wand zeigt kurz nach zehn."
+            />
+          </figure>
+        </div>
+      </section>
+
+      <!-- 4 PEAK: pinned day, the cancelled hour becomes two appointments while you scroll -->
+      <section class="ps-peak" id="nutzen" aria-labelledby="peak-title" data-peak>
+        <div class="ps-peak__stage">
+          <div class="ps-peak__copy">
+            <h2 id="peak-title" class="ps-peak__title">So wird aus einer Absage kein Leerlauf</h2>
+            <ol class="ps-peak__steps">
+              <li class="ps-peak__step" data-step="0"><strong>Ein normaler Dienstag.</strong> Der Kalender ist voll, die Woche bezahlt.</li>
+              <li class="ps-peak__step" data-step="1"><strong>8:12 Uhr: eine Absage.</strong> Die Behandlung um 10 Uhr fällt aus. 90 Minuten sind frei.</li>
+              <li class="ps-peak__step" data-step="2"><strong>PraxisSlot fragt nach.</strong> Wer auf der Warteliste steht oder früher kommen möchte, bekommt die Zeit angeboten. Sie müssen nichts tun.</li>
+              <li class="ps-peak__step" data-step="3"><strong>Wieder belegt.</strong> Aus 90 freien Minuten werden zwei Termine. Sie haben weiterbehandelt und nichts davon gemerkt.</li>
+            </ol>
+          </div>
+
+          <div class="ps-peak__visual">
+            <div class="ps-cal" aria-hidden="true">
+              <div class="ps-cal__head">
+                <span>Dienstag</span>
+                <span class="ps-cal__tag">Beispiel-Tag</span>
+              </div>
+              <div class="ps-cal__grid">
+                <span class="ps-cal__hour ps-cal__hour--8">8:00</span>
+                <span class="ps-cal__hour ps-cal__hour--9">9:00</span>
+                <span class="ps-cal__hour ps-cal__hour--10">10:00</span>
+                <span class="ps-cal__hour ps-cal__hour--11">11:00</span>
+                <span class="ps-cal__hour ps-cal__hour--12">12:00</span>
+                <span class="ps-cal__hour ps-cal__hour--13">13:00</span>
+
+                <div class="ps-appt ps-appt--a">Behandlung<small>8:00 bis 9:00</small></div>
+                <div class="ps-appt ps-appt--b">Erstgespräch<small>9:00 bis 9:45</small></div>
+                <div class="ps-appt ps-appt--cancel" data-cancel>
+                  <span class="ps-appt__before">Behandlung<small>10:00 bis 11:30</small></span>
+                  <span class="ps-appt__after">Abgesagt um 8:12 Uhr<small>90 Minuten frei</small></span>
+                </div>
+                <div class="ps-appt ps-appt--new ps-appt--new1" data-fill="1">Termin von der Warteliste<small>10:00 bis 10:45</small></div>
+                <div class="ps-appt ps-appt--new ps-appt--new2" data-fill="2">Früher gewünscht<small>10:45 bis 11:30</small></div>
+                <div class="ps-appt ps-appt--c">Behandlung<small>11:30 bis 12:30</small></div>
+              </div>
+
+              <div class="ps-cal__queue" data-queue>
+                <p class="ps-cal__queue-title">Wartet auf einen Termin</p>
+                <p class="ps-chip" data-chip="1">Patientin A<small>Warteliste, 45 Min</small></p>
+                <p class="ps-chip" data-chip="2">Patient B<small>möchte früher, 45 Min</small></p>
+              </div>
+            </div>
+
+            <p class="ps-counter" aria-hidden="true">
+              <span class="ps-counter__num" data-counter>0</span>
+              <span class="ps-counter__label">von 90 Minuten wieder belegt</span>
+            </p>
+            <p class="ps-peak__note">Beispiel zur Veranschaulichung. Ob eine Lücke wieder belegt wird, hängt davon ab, wer auf einen Termin wartet.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5 Ease: patients book themselves, a timeline instead of cards -->
+      <section class="ps-flow" aria-labelledby="flow-title">
+        <div class="ps-wrap">
+          <h2 id="flow-title" class="ps-h2">Behandeln statt telefonieren.</h2>
+          <p class="ps-lead">Ihre Patienten buchen, verschieben und sagen selbst ab. Rund um die Uhr, über Ihre eigene Website.</p>
+          <ol class="ps-flow__line">
+            <li class="ps-flow__stop">
+              <span class="ps-flow__time">Sonntag, 21:40 Uhr</span>
+              <h3>Patient bucht selbst</h3>
+              <p>Direkt auf Ihrer Website, ohne Konto und ohne Anruf. Es erscheinen nur Zeiten, die wirklich passen.</p>
+            </li>
+            <li class="ps-flow__stop">
+              <span class="ps-flow__time">Montag, 10:00 Uhr</span>
+              <h3>Erinnerung geht raus</h3>
+              <p>24 Stunden vorher per E-Mail oder SMS, automatisch. Ohne Terminart, ohne Fachrichtung, also diskret.</p>
+            </li>
+            <li class="ps-flow__stop">
+              <span class="ps-flow__time">Montag, 18:15 Uhr</span>
+              <h3>Absage per Link</h3>
+              <p>Wer nicht kann, sagt mit einem Klick ab. Früh genug, damit die Zeit noch einmal vergeben werden kann.</p>
+            </li>
+          </ol>
+          <p class="ps-flow__closer">Sie erfahren es im Kalender. Nicht am Telefon, während ein Patient vor Ihnen liegt.</p>
+        </div>
+      </section>
+
+      <!-- 6 Confidence: platform vs. your own practice, the split motif again -->
+      <section class="ps-compare" aria-labelledby="compare-title">
+        <div class="ps-wrap">
+          <h2 id="compare-title" class="ps-h2">Ihre Praxis. Nicht unsere Plattform.</h2>
+          <div class="ps-compare__grid">
+            <div class="ps-compare__col ps-compare__col--other">
+              <h3>Auf einem Buchungsportal</h3>
+              <ul>
+                <li>Ihre Praxis steht in einer Liste mit anderen Praxen.</li>
+                <li>Patienten legen ein Konto beim Portal an.</li>
+                <li>Der Weg zum Termin führt über das Portal, nicht über Sie.</li>
+              </ul>
+            </div>
+            <div class="ps-compare__col ps-compare__col--ours">
+              <h3>Mit PraxisSlot</h3>
+              <ul>
+                <li>Patienten buchen bei Ihnen, unter Ihrem Namen, auf Ihrer Website.</li>
+                <li>Kein Patientenkonto nötig. Bestätigt wird per Code.</li>
+                <li>Ein Preis je Praxis, nicht je Behandler. Monatlich kündbar.</li>
+                <li>Ihre Praxissoftware bleibt. PraxisSlot übernimmt nur die Termine.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7 Trust: compressed, plain facts and three questions -->
+      <section class="ps-trust" id="datenschutz" aria-labelledby="trust-title">
+        <div class="ps-wrap ps-trust__inner">
+          <div>
+            <h2 id="trust-title" class="ps-h2 ps-h2--small">Ordentlich gemacht. Und nachprüfbar.</h2>
+            <dl class="ps-facts">
+              <div><dt>Server in Deutschland</dt><dd>Patientendaten liegen in Deutschland, kein US-Anbieter im Datenpfad.</dd></div>
+              <div><dt>Diskrete Nachrichten</dt><dd>Keine Terminart und keine Fachrichtung in SMS und E-Mails.</dd></div>
+              <div><dt>Keine Tracker beim Buchen</dt><dd>Ihre Patienten werden im Buchungsfenster nicht verfolgt.</dd></div>
+              <div><dt>Ohne IT-Kenntnisse</dt><dd>Eingerichtet an einem Nachmittag, mit Hilfe direkt in der Software.</dd></div>
+            </dl>
+          </div>
+          <div class="ps-faq">
+            <details>
+              <summary>Muss ich meine Praxissoftware wechseln?</summary>
+              <p>Nein. PraxisSlot ersetzt keine Patientenakte und keine Abrechnung. Es übernimmt nur die Terminvergabe.</p>
+            </details>
+            <details>
+              <summary>Was kostet PraxisSlot?</summary>
+              <p>Der Preis steht noch nicht fest. Fest steht: ein Preis je Praxis, monatlich kündbar. Auf der Warteliste erfahren Sie ihn zuerst.</p>
+            </details>
+            <details>
+              <summary>Was passiert mit meiner E-Mail-Adresse?</summary>
+              <p>Wir schreiben Ihnen, sobald PraxisSlot startet, und gelegentlich zu Neuigkeiten. Abmelden können Sie sich über den Link in jeder E-Mail. Mehr in der <a href="datenschutz.html">Datenschutzerklärung</a>.</p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8 Resolve: the "with" side wins the full width -->
+      <section class="ps-close" id="warteliste" aria-labelledby="close-title">
+        <div class="ps-close__inner">
+          <div class="ps-close__copy">
+            <p class="ps-split__label">Mit PraxisSlot</p>
+            <h2 id="close-title" class="ps-h2">Seien Sie beim Start dabei.</h2>
+            <p>Ein Eintrag, eine Bestätigung per E-Mail. Sobald Sie PraxisSlot testen können, hören Sie als Erstes von uns.</p>
+            <ul class="ps-close__points">
+              <li>14 Tage testen, endet von selbst</li>
+              <li>Keine Zahlungsdaten zum Testen</li>
+              <li>Monatlich kündbar</li>
+            </ul>
+          </div>
+          <div class="ps-close__form">
+            <iframe
+              src="https://t0f97cc8a.emailsys1a.net/294/2187/9c23970d49/subscribe/form.html"
+              title="Formular: Auf die Warteliste"
+              loading="lazy"
+            ></iframe>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="ps-footer">
+      <div class="ps-wrap ps-footer__inner">
+        <span>© 2026 PraxisSlot</span>
+        <nav aria-label="Rechtliches">
+          <a href="impressum.html">Impressum</a>
+          <a href="datenschutz.html">Datenschutz</a>
+          <a href="#" data-consent-settings>Cookie-Einstellungen</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>
