@@ -634,7 +634,7 @@ section {
   margin-bottom: 0.25rem;
 }
 
-/* Waitlist (M-05): the rapidmail form is embedded as an iframe. */
+/* Waitlist: our own form, sent to rapidmail by warteliste.js (no iframe, no third-party script). */
 .waitlist {
   padding: 4.5rem 0;
 }
@@ -648,18 +648,96 @@ section {
   border-radius: var(--radius-l);
   padding: 2.5rem;
 }
-.waitlist-box iframe {
-  display: block;
-  width: 100%;
-  /* The form does not report its height: fixed heights with room for an error message. */
-  height: 700px;
-  border: 0;
-  border-radius: var(--radius-m);
-  background: var(--surface-subtle);
+.waitlist-form {
+  position: relative;
+  display: grid;
+  gap: 0.75rem;
+  padding: 1.75rem;
+  background: var(--lime-soft);
+  border: 1px solid var(--lime-border);
+  border-radius: var(--radius-l);
 }
-.waitlist-note {
-  font-size: 0.9rem;
+.waitlist-form__label {
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+.waitlist-form__input {
+  width: 100%;
+  min-height: 54px;
+  padding: 0 1rem;
+  border: 1.5px solid #cfccc4;
+  border-radius: var(--radius-m);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 1.0625rem; /* 16px or more: no zoom on iPhone */
+}
+.waitlist-form__input::placeholder {
+  color: #9a9d95;
+}
+.waitlist-form__input:focus {
+  outline: none;
+  border-color: var(--ink);
+  box-shadow: 0 0 0 4px rgba(184, 217, 74, 0.45);
+}
+.waitlist-form__input[aria-invalid='true'] {
+  border-color: #b42318;
+}
+.waitlist-form__error {
+  margin: 0;
+  padding: 0.75rem 0.875rem;
+  border-radius: var(--radius-m);
+  background: #fdecea;
+  border: 1px solid #f3b8b1;
+  color: #8a1c12;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+.waitlist-form__error[hidden] {
+  display: none;
+}
+.waitlist-form__purpose {
+  margin: 0.25rem 0 0;
+  font-size: 0.95rem;
+  color: #4a4f45;
+}
+.waitlist-form__button {
+  width: 100%;
+  min-height: 52px;
+  margin-top: 0.25rem;
+  border-radius: var(--radius-m);
+  background: var(--ink);
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.waitlist-form__button:hover {
+  background: #000;
+}
+.waitlist-form__button:disabled {
+  cursor: progress;
+  opacity: 0.7;
+}
+.waitlist-form.is-busy .waitlist-form__button span::after {
+  content: ' …';
+}
+.waitlist-form__legal {
+  margin: 0.125rem 0 0;
+  font-size: 0.8125rem;
+  line-height: 1.5;
   color: var(--muted);
+}
+.waitlist-form__legal a {
+  color: inherit;
+}
+/* honeypot: out of sight and out of the tab order */
+.waitlist-form__trap {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
 }
 .thanks {
   padding: 4.5rem 0 5rem;
@@ -773,7 +851,7 @@ section {
   .waitlist-box > div {
     padding: 0 0.5rem;
   }
-  .waitlist-box iframe {
-    height: 900px;
+  .waitlist-form {
+    padding: 1.25rem;
   }
 }
