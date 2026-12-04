@@ -633,3 +633,147 @@ section {
 .card.wide h3 {
   margin-bottom: 0.25rem;
 }
+
+/* Waitlist (M-05): the rapidmail form is embedded as an iframe. */
+.waitlist {
+  padding: 4.5rem 0;
+}
+.waitlist-box {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 2.5rem;
+  align-items: start;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-l);
+  padding: 2.5rem;
+}
+.waitlist-box iframe {
+  display: block;
+  width: 100%;
+  /* The form does not report its height: fixed heights with room for an error message. */
+  height: 700px;
+  border: 0;
+  border-radius: var(--radius-m);
+  background: var(--surface-subtle);
+}
+.waitlist-note {
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+.thanks {
+  padding: 4.5rem 0 5rem;
+}
+.thanks .wrap {
+  max-width: 720px;
+}
+.thanks .card {
+  padding: 2.5rem;
+}
+
+/* Footer button that looks like the other footer links */
+.link-button {
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  color: var(--muted);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.link-button:hover {
+  color: var(--ink);
+}
+
+/* Consent banner: "Ablehnen" and "Akzeptieren" look the same on purpose. */
+.consent {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 50;
+  padding: 12px;
+}
+.consent-inner {
+  max-width: 820px;
+  max-height: calc(100vh - 24px);
+  overflow-y: auto;
+  margin: 0 auto;
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-l);
+  box-shadow: 0 12px 40px rgba(34, 37, 42, 0.25);
+  padding: 1.5rem;
+  font-size: 0.95rem;
+}
+.consent-inner h2 {
+  font-size: 1.2rem;
+  margin-bottom: 0.5rem;
+}
+.consent-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 1rem 0;
+}
+.consent-btn {
+  min-width: 10rem;
+  background: var(--ink);
+  color: #fff;
+  cursor: pointer;
+}
+.consent-btn:hover {
+  background: #000;
+}
+.consent-btn-quiet {
+  background: var(--surface);
+  color: var(--ink);
+  border-color: var(--ink);
+}
+.consent-btn-quiet:hover {
+  background: var(--surface-subtle);
+}
+.consent-details {
+  border-top: 1px solid var(--line);
+  padding-top: 1rem;
+}
+.consent-option {
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+  margin-bottom: 0.75rem;
+}
+.consent-option input {
+  width: 1.25rem;
+  height: 1.25rem;
+  margin-top: 0.2rem;
+  flex: none;
+  accent-color: var(--ink);
+}
+.consent-links {
+  margin: 0;
+  font-size: 0.875rem;
+}
+
+@media (max-width: 860px) {
+  .waitlist-box {
+    grid-template-columns: 1fr;
+    padding: 1.5rem;
+  }
+}
+@media (max-width: 520px) {
+  .consent-btn {
+    flex: 1 1 100%;
+  }
+  .waitlist-box {
+    padding: 1.25rem 0.75rem;
+  }
+  .waitlist-box > div {
+    padding: 0 0.5rem;
+  }
+  .waitlist-box iframe {
+    height: 900px;
+  }
+}
