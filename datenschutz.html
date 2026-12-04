@@ -3,12 +3,18 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://connect.facebook.net; connect-src 'self' https://www.facebook.com https://connect.facebook.net; img-src 'self' data: https://www.facebook.com; frame-src 'self' https://t0f97cc8a.emailsys1a.net; style-src 'self'; font-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none'" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
     <title>Datenschutzerklärung – PraxisSlot</title>
     <meta name="robots" content="noindex" />
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="styles.css" />
+    <script src="consent.js" defer></script>
   </head>
   <body>
+    <a class="skip" href="#inhalt">Zum Inhalt springen</a>
+
     <header class="site-header">
       <div class="wrap">
         <a class="logo" href="./" aria-label="PraxisSlot – Startseite">
@@ -24,93 +30,190 @@
       </div>
     </header>
 
-    <main class="legal">
-      <div class="wrap">
-        <h1>Datenschutzerklärung</h1>
-        <p>
-          Diese Datenschutzerklärung gilt für die Website <strong>praxisslot.com</strong>. Für die Software PraxisSlot
-          (Web-App und Buchungsfenster) gelten eigene Datenschutzhinweise.
-        </p>
+    <main id="inhalt">
+      <div class="legal">
+        <div class="wrap">
+          <h1>Datenschutzerklärung</h1>
+          <p>
+            Diese Datenschutzerklärung gilt für die Website praxisslot.com. Für die Software PraxisSlot (Web-App und
+            Buchungsfenster unter praxisslot.app) gelten eigene Datenschutzhinweise.
+          </p>
 
-        <h2>1. Verantwortlicher</h2>
-        <address>
-          Finn Hansen<br />
-          Westerhöhe 39<br />
-          24988 Oeversee<br />
-          E-Mail: <a href="mailto:finnhansen86@gmail.com">finnhansen86@gmail.com</a>
-        </address>
+          <h2>1. Verantwortlicher</h2>
+          <address>
+            Finn Hansen<br />
+            Westerhöhe 39<br />
+            24988 Oeversee<br />
+            E-Mail: <a href="mailto:hallo@praxisslot.com">hallo@praxisslot.com</a>
+          </address>
 
-        <h2>2. Das Wichtigste in Kürze</h2>
-        <ul>
-          <li>Diese Website setzt keine Cookies und nutzt keinen anderen Speicher in Ihrem Browser.</li>
-          <li>Es gibt keine Analyse- oder Tracking-Werkzeuge und keine Social-Media-Einbindungen.</li>
-          <li>
-            Alle Inhalte, auch die Schriftart, kommen von unserem eigenen Server. Ihr Browser baut keine Verbindung zu
-            Dritten auf.
-          </li>
-          <li>Verarbeitet werden nur technisch notwendige Server-Protokolle und Ihre E-Mail, wenn Sie uns schreiben.</li>
-        </ul>
+          <h2>2. Das Wichtigste in Kürze</h2>
+          <ul>
+            <li>Die Website wird über GitHub Pages ausgeliefert.</li>
+            <li>
+              Für die Warteliste fragen wir nur Ihre E-Mail-Adresse ab. Formular und E-Mails laufen über rapidmail
+              (Server in Deutschland), der Schutz vor Bots über CaptchaFox.
+            </li>
+            <li>
+              Das Meta-Pixel laden wir nur, wenn Sie im Banner eingewilligt haben. Ohne Einwilligung geht nichts an
+              Meta.
+            </li>
+            <li>Ihre Auswahl im Banner speichern wir nur in Ihrem Browser.</li>
+          </ul>
 
-        <h2>3. Hosting und Server-Protokolle</h2>
-        <p>
-          Diese Website wird bei der IONOS SE, Elgendorfer Str. 57, 56410 Montabaur, auf Servern in Deutschland
-          betrieben. Beim Aufruf der Website verarbeitet der Server automatisch Daten, die Ihr Browser übermittelt:
-        </p>
-        <ul>
-          <li>IP-Adresse</li>
-          <li>Datum und Uhrzeit des Aufrufs</li>
-          <li>aufgerufene Seite bzw. Datei und übertragene Datenmenge</li>
-          <li>Statuscode (z. B. ob die Seite gefunden wurde)</li>
-          <li>Browser und Betriebssystem sowie ggf. die zuvor besuchte Seite (Referrer)</li>
-        </ul>
-        <p>
-          Diese Daten sind nötig, um die Website auszuliefern und ihre Sicherheit zu gewährleisten, etwa zur Abwehr
-          von Angriffen. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO; unser berechtigtes Interesse liegt im sicheren
-          und stabilen Betrieb der Website. Die Protokolle werden vom Hoster nach kurzer Zeit automatisch gelöscht.
-          Mit IONOS besteht ein Vertrag zur Auftragsverarbeitung nach Art. 28 DSGVO.
-        </p>
+          <h2>3. Hosting und Server-Protokolle</h2>
+          <p>
+            Diese Website wird über GitHub Pages ausgeliefert. Anbieter ist die GitHub B.V., Prins Bernhardplein 200,
+            1097 JB Amsterdam, Niederlande, eine Tochter der GitHub, Inc., USA. Beim Aufruf der Website verarbeitet
+            GitHub automatisch Daten, die Ihr Browser übermittelt, insbesondere Ihre IP-Adresse, Datum und Uhrzeit,
+            die aufgerufene Seite und technische Angaben zu Browser und Betriebssystem. Das ist nötig, um die Website
+            auszuliefern und vor Angriffen zu schützen. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO; unser
+            berechtigtes Interesse liegt im sicheren und stabilen Betrieb der Website. Eine Übermittlung an die
+            GitHub, Inc. in den USA ist möglich. Grundlage ist der Angemessenheitsbeschluss der EU-Kommission zum
+            EU-US Data Privacy Framework (Art. 45 DSGVO); GitHub, Inc. ist danach zertifiziert. Weitere
+            Informationen:
+            <a href="https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement">Datenschutzerklärung von GitHub</a>.
+          </p>
 
-        <h2>4. Kontakt per E-Mail</h2>
-        <p>
-          Wenn Sie uns per E-Mail schreiben, verarbeiten wir Ihre Adresse, Ihren Namen (falls angegeben) und den Inhalt
-          Ihrer Nachricht, um Ihre Anfrage zu beantworten. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO, soweit Ihre
-          Anfrage auf einen Vertrag zielt (z. B. die Teilnahme als Pilotpraxis), sonst Art. 6 Abs. 1 lit. f DSGVO
-          (Beantwortung von Anfragen). Wir löschen die Daten, wenn Ihre Anfrage erledigt ist und keine gesetzlichen
-          Aufbewahrungspflichten bestehen.
-        </p>
-        <p>
-          Unser E-Mail-Postfach wird derzeit bei Google (Gmail) betrieben, Anbieter ist die Google Ireland Limited,
-          Gordon House, Barrow Street, Dublin 4, Irland. Dabei kann eine Übermittlung in die USA nicht ausgeschlossen
-          werden. Google ist nach dem EU-US Data Privacy Framework zertifiziert (Angemessenheitsbeschluss der
-          EU-Kommission, Art. 45 DSGVO). Bitte senden Sie uns per E-Mail keine Gesundheitsangaben oder Daten von
-          Patienten.
-        </p>
+          <h2>4. Speicherung Ihrer Auswahl im Banner</h2>
+          <p>
+            Ihre Auswahl im Banner „Datenschutz-Einstellungen“ speichern wir im Speicher Ihres Browsers
+            (localStorage), zusammen mit dem Zeitpunkt und der Version des Banner-Textes, damit wir Sie nicht bei
+            jedem Aufruf neu fragen. Diese Angabe verlässt Ihren Browser nicht. Die Speicherung ist unbedingt
+            erforderlich, um Ihre Entscheidung zu beachten (§ 25 Abs. 2 Nr. 2 TDDDG; Art. 6 Abs. 1 lit. c DSGVO in
+            Verbindung mit Art. 7 Abs. 1 DSGVO). Sie können sie jederzeit über die Einstellungen Ihres Browsers
+            löschen; dann fragen wir Sie beim nächsten Besuch erneut.
+          </p>
 
-        <h2>5. Ihre Rechte</h2>
-        <p>Sie haben gegenüber uns folgende Rechte hinsichtlich Ihrer personenbezogenen Daten:</p>
-        <ul>
-          <li>Auskunft (Art. 15 DSGVO)</li>
-          <li>Berichtigung (Art. 16 DSGVO)</li>
-          <li>Löschung (Art. 17 DSGVO)</li>
-          <li>Einschränkung der Verarbeitung (Art. 18 DSGVO)</li>
-          <li>Datenübertragbarkeit (Art. 20 DSGVO)</li>
-          <li>
-            Widerspruch gegen Verarbeitungen, die auf Art. 6 Abs. 1 lit. f DSGVO beruhen, aus Gründen, die sich aus
-            Ihrer besonderen Situation ergeben (Art. 21 DSGVO)
-          </li>
-        </ul>
-        <p>Eine formlose E-Mail an die oben genannte Adresse genügt.</p>
+          <h2 id="warteliste">5. Warteliste und Newsletter (rapidmail)</h2>
+          <p>
+            Wenn Sie sich in die Warteliste eintragen, schreiben wir Ihnen, sobald PraxisSlot startet, und
+            gelegentlich zu Neuigkeiten rund um PraxisSlot. Dafür nutzen wir rapidmail, einen Dienst der Positive
+            Group Deutschland GmbH, Ingeborg-Krummer-Schroth-Straße 18a, 79106 Freiburg, Deutschland. Das Formular
+            auf unserer Website wird als eingebettetes Fenster (iframe) direkt von einem Server von rapidmail
+            (t0f97cc8a.emailsys1a.net) geladen. Dabei erhält rapidmail Ihre IP-Adresse und technische Angaben zu
+            Ihrem Browser.
+          </p>
+          <p>
+            <strong>Verarbeitete Daten:</strong> Ihre E-Mail-Adresse sowie Zeitpunkt und IP-Adresse von Anmeldung und
+            Bestätigung (Nachweis Ihrer Einwilligung). Namen oder andere Angaben fragen wir nicht ab.
+          </p>
+          <p>
+            <strong>Bestätigung (Double-Opt-in):</strong> Nach dem Absenden erhalten Sie eine E-Mail mit einem Link.
+            Erst wenn Sie ihn anklicken, stehen Sie auf der Warteliste. Ohne Bestätigung schreiben wir Ihnen nicht.
+          </p>
+          <p>
+            <strong>Rechtsgrundlage:</strong> Ihre Einwilligung (Art. 6 Abs. 1 lit. a DSGVO). Den Nachweis der
+            Anmeldung speichern wir aufgrund unseres berechtigten Interesses, die Einwilligung belegen zu können
+            (Art. 6 Abs. 1 lit. f DSGVO).
+          </p>
+          <p>
+            <strong>Widerruf und Löschung:</strong> Sie können sich jederzeit über den Link am Ende jeder E-Mail
+            abmelden oder uns schreiben. Ihre Adresse setzen wir danach auf eine Sperrliste bei rapidmail, damit wir
+            Sie nicht erneut anschreiben. Die Rechtmäßigkeit der bis dahin erfolgten Verarbeitung bleibt unberührt.
+          </p>
+          <p>
+            <strong>Auftragsverarbeitung:</strong> Mit rapidmail besteht ein Vertrag zur Auftragsverarbeitung nach
+            Art. 28 DSGVO. rapidmail verarbeitet die Daten auf Servern in Deutschland und laut Vertrag nur in der
+            EU bzw. im EWR. Unterauftragnehmer von rapidmail sind die uvensys GmbH (Server-Hosting in Deutschland),
+            die Scoria Labs GmbH (CaptchaFox, siehe unten) und die Gleap GmbH, Österreich (Support-Werkzeug von
+            rapidmail). Weitere Informationen:
+            <a href="https://www.rapidmail.de/datenschutz">Datenschutzerklärung von rapidmail</a>.
+          </p>
+          <p>
+            <strong>Schutz vor Bots (CaptchaFox):</strong> Damit niemand fremde Adressen massenhaft einträgt, prüft
+            das Formular mit CaptchaFox, ob ein Mensch es ausfüllt. CaptchaFox ist ein Dienst der Scoria Labs GmbH,
+            Hallbergmoos, Deutschland, und wird von rapidmail als Unterauftragnehmer eingesetzt. Beim Laden des
+            Formulars und bei der Prüfung werden Ihre IP-Adresse, technische Angaben zu Browser und Gerät und Ihre
+            Interaktion mit dem Prüffeld verarbeitet. Rechtsgrundlage ist unser berechtigtes Interesse, die
+            Warteliste vor Missbrauch zu schützen (Art. 6 Abs. 1 lit. f DSGVO); soweit dabei Informationen in
+            Ihrem Browser gelesen werden, ist das für die von Ihnen gewünschte Eintragung unbedingt erforderlich
+            (§ 25 Abs. 2 Nr. 2 TDDDG).
+          </p>
 
-        <h2>6. Beschwerderecht</h2>
-        <p>
-          Sie können sich bei einer Datenschutz-Aufsichtsbehörde beschweren (Art. 77 DSGVO). Für uns zuständig ist das
-          Unabhängige Landeszentrum für Datenschutz Schleswig-Holstein (ULD), Holstenstraße 98, 24103 Kiel.
-        </p>
+          <h2>6. Meta-Pixel</h2>
+          <p>
+            Wenn Sie eingewilligt haben, nutzen wir das Meta-Pixel der Meta Platforms Ireland Ltd., Merrion Road,
+            Dublin 4, Irland („Meta“). Damit messen wir, ob Besuche über unsere Anzeigen auf Facebook und Instagram
+            zu einer Eintragung in die Warteliste führen, und verbessern die Auslieferung unserer Anzeigen.
+          </p>
+          <p>
+            <strong>Verarbeitete Daten:</strong> aufgerufene Seiten, Zeitpunkt, technische Browserangaben,
+            IP-Adresse, die Meta-Cookies _fbp und _fbc (Klick-Kennung der Anzeige) und die Ereignisse „Lead“
+            (Formular abgeschickt) und „Warteliste bestätigt“. Ihre E-Mail-Adresse geben wir nicht an Meta weiter;
+            der automatische Abgleich von Formulardaten („Automatic Advanced Matching“) ist ausgeschaltet.
+          </p>
+          <p>
+            <strong>Rechtsgrundlage:</strong> Ihre Einwilligung, § 25 Abs. 1 TDDDG und Art. 6 Abs. 1 lit. a DSGVO.
+            Ohne Einwilligung laden wir das Pixel nicht und übermitteln nichts an Meta.
+          </p>
+          <p>
+            <strong>Gemeinsame Verantwortlichkeit:</strong> Für die Erhebung und Übermittlung der Daten an Meta sind
+            wir und Meta gemeinsam verantwortlich (Art. 26 DSGVO). Die Vereinbarung finden Sie hier:
+            <a href="https://www.facebook.com/legal/controller_addendum">Controller Addendum von Meta</a>. Für die
+            weitere Verarbeitung ist Meta allein verantwortlich und erfüllt Ihre Rechte insoweit selbst; Sie können
+            sich aber auch an uns wenden. Informationen zur Verarbeitung durch Meta:
+            <a href="https://www.facebook.com/privacy/policy/">Datenrichtlinie von Meta</a>.
+          </p>
+          <p>
+            <strong>Drittland:</strong> Meta kann Daten an die Meta Platforms Inc. in den USA übermitteln. Grundlage
+            ist der Angemessenheitsbeschluss der EU-Kommission zum EU-US Data Privacy Framework (Art. 45 DSGVO);
+            Meta Platforms Inc. ist zertifiziert.
+          </p>
+          <p>
+            <strong>Speicherdauer:</strong> Cookies _fbp und _fbc 90 Tage.
+          </p>
+          <p>
+            <strong>Widerruf:</strong> jederzeit über „Cookie-Einstellungen“ im Fußbereich jeder Seite. Wir löschen
+            dann die Meta-Cookies in Ihrem Browser und laden das Pixel nicht mehr.
+          </p>
 
-        <h2>7. Keine automatisierte Entscheidung</h2>
-        <p>Eine automatisierte Entscheidungsfindung einschließlich Profiling findet auf dieser Website nicht statt.</p>
+          <h2>7. Kontakt per E-Mail</h2>
+          <p>
+            Wenn Sie uns per E-Mail schreiben, verarbeiten wir Ihre Adresse, Ihren Namen (falls angegeben) und den
+            Inhalt Ihrer Nachricht, um Ihre Anfrage zu beantworten. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO,
+            soweit Ihre Anfrage auf einen Vertrag zielt, sonst Art. 6 Abs. 1 lit. f DSGVO (Beantwortung von
+            Anfragen). Wir löschen die Daten, wenn Ihre Anfrage erledigt ist und keine gesetzlichen
+            Aufbewahrungspflichten bestehen.
+          </p>
+          <p>
+            Die Adresse hallo@praxisslot.com ist eine Weiterleitung bei der IONOS SE, Elgendorfer Str. 57, 56410
+            Montabaur. Sie leitet an unser Postfach bei Google (Gmail) weiter, Anbieter ist die Google Ireland
+            Limited, Gordon House, Barrow Street, Dublin 4, Irland. Dabei kann eine Übermittlung in die USA nicht
+            ausgeschlossen werden; Google LLC ist nach dem EU-US Data Privacy Framework zertifiziert (Art. 45
+            DSGVO). Bitte senden Sie uns per E-Mail keine Gesundheitsangaben oder Daten von Patienten.
+          </p>
 
-        <p class="stand">Stand: Oktober 2026</p>
+          <h2>8. Ihre Rechte</h2>
+          <p>Sie haben gegenüber uns folgende Rechte hinsichtlich Ihrer personenbezogenen Daten:</p>
+          <ul>
+            <li>Auskunft (Art. 15 DSGVO)</li>
+            <li>Berichtigung (Art. 16 DSGVO)</li>
+            <li>Löschung (Art. 17 DSGVO)</li>
+            <li>Einschränkung der Verarbeitung (Art. 18 DSGVO)</li>
+            <li>Datenübertragbarkeit (Art. 20 DSGVO)</li>
+            <li>
+              Widerspruch gegen Verarbeitungen, die auf Art. 6 Abs. 1 lit. f DSGVO beruhen, aus Gründen, die sich
+              aus Ihrer besonderen Situation ergeben (Art. 21 DSGVO)
+            </li>
+            <li>
+              Widerruf einer Einwilligung mit Wirkung für die Zukunft (Art. 7 Abs. 3 DSGVO): für die Warteliste über
+              den Link in jeder E-Mail, für das Meta-Pixel über „Cookie-Einstellungen“
+            </li>
+          </ul>
+          <p>Eine formlose E-Mail an die oben genannte Adresse genügt.</p>
+
+          <h2>9. Beschwerderecht</h2>
+          <p>
+            Sie können sich bei einer Datenschutz-Aufsichtsbehörde beschweren (Art. 77 DSGVO). Für uns zuständig ist
+            das Unabhängige Landeszentrum für Datenschutz Schleswig-Holstein (ULD), Holstenstraße 98, 24103 Kiel.
+          </p>
+
+          <h2>10. Keine automatisierte Entscheidung</h2>
+          <p>Eine automatisierte Entscheidungsfindung einschließlich Profiling durch uns findet nicht statt.</p>
+
+          <p class="stand">Stand: Dezember 2026</p>
+        </div>
       </div>
     </main>
 
@@ -119,7 +222,8 @@
         <span>© 2026 PraxisSlot</span>
         <nav aria-label="Rechtliches">
           <a href="impressum.html">Impressum</a>
-          <a href="datenschutz.html" aria-current="page">Datenschutz</a>
+          <a href="datenschutz.html">Datenschutz</a>
+          <button type="button" class="link-button" data-consent-settings>Cookie-Einstellungen</button>
         </nav>
       </div>
     </footer>
