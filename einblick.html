@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://connect.facebook.net; connect-src 'self' https://www.facebook.com https://connect.facebook.net; img-src 'self' data: https://www.facebook.com; frame-src 'self'; style-src 'self'; font-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none'" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <title>Ein Dienstag mit PraxisSlot – Einblick mit Beispieldaten</title>
+    <meta name="description" content="Was PraxisSlot tut, wenn ein Patient absagt: echte Bildschirme der Software mit Beispieldaten." />
+    <meta name="robots" content="noindex" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="consent.js" defer></script>
+  </head>
+  <body>
+    <a class="skip" href="#inhalt">Zum Inhalt springen</a>
+
+    <header class="site-header">
+      <div class="wrap">
+        <a class="logo" href="./" aria-label="PraxisSlot – Startseite">
+          <svg viewBox="0 0 48 48" aria-hidden="true">
+            <rect width="48" height="48" rx="12" fill="#33373E" />
+            <rect x="11" y="12" width="26" height="6" rx="3" fill="#FFFFFF" opacity="0.4" />
+            <rect x="11" y="21" width="10" height="6" rx="3" fill="#FFFFFF" />
+            <rect x="23" y="21" width="14" height="6" rx="3" fill="#B8D94A" />
+            <rect x="11" y="30" width="26" height="6" rx="3" fill="#FFFFFF" opacity="0.4" />
+          </svg>
+          <span>Praxis<span class="logo-soft">Slot</span></span>
+        </a>
+      </div>
+    </header>
+
+    <main id="inhalt" class="story">
+      <div class="wrap">
+        <header class="story-intro">
+          <span class="eyebrow">Einblick</span>
+          <h1>Ein Dienstag in der Praxis Sonnenweg</h1>
+          <p class="lead">
+            Um 9:20 Uhr sagt eine Patientin ab. Von 14:00 bis 15:45 Uhr ist der Nachmittag plötzlich leer. Hier sehen
+            Sie Schritt für Schritt, was PraxisSlot dann tut.
+          </p>
+          <p class="story-note">
+            Alle Bilder zeigen die echte Software mit Beispieldaten. Praxis, Behandlerin und Patienten sind erfunden.
+          </p>
+        </header>
+
+        <section id="luecke" class="story-step">
+          <span class="story-time">9:20 Uhr</span>
+          <h2>Die Absage, und in derselben Minute ein Plan</h2>
+          <p>
+            Der Termin von 14:00 bis 15:45 Uhr ist abgesagt. PraxisSlot meldet die Lücke sofort und sucht, wer die Zeit
+            füllen könnte: Patienten auf der Warteliste und Patienten, die gern früher kämen.
+          </p>
+          <figure class="shot">
+            <img src="einblick/luecke-kopf.jpg" width="860" height="422" alt="Lücke am Dienstag, 10.11.2026, 14:00 bis 15:45 Uhr bei Erika Mustermann, frei geworden durch eine Absage. Darunter der Plan: 14:00 Anna Test, 15:00 Ben Beispiel." />
+            <figcaption>Ansicht mit Beispieldaten</figcaption>
+          </figure>
+          <p>
+            Niemand braucht genau eine Stunde und 45 Minuten. Deshalb teilt PraxisSlot die Zeit auf: Anna Test von der
+            Warteliste bekommt ein Erstgespräch, Ben Beispiel kann seine Folgebehandlung vorziehen. Immer nach den
+            Regeln der Praxis: Terminart, Behandler, Puffer, Pausen.
+          </p>
+          <figure class="shot">
+            <img src="einblick/luecke-plan.jpg" width="860" height="586" alt="Plan der Lücke: 14:00 bis 15:00 Anna Test, Erstgespräch, von der Warteliste. 15:00 bis 15:45 Ben Beispiel, Folgebehandlung, vorziehen statt Donnerstag, 19.11.2026." />
+            <figcaption>Ansicht mit Beispieldaten</figcaption>
+          </figure>
+        </section>
+
+        <section id="freigeben" class="story-step">
+          <span class="story-time">Ein Klick</span>
+          <h2>Sie geben frei, PraxisSlot fragt nach</h2>
+          <p>
+            Von Haus aus entscheiden Sie: Sie sehen den Plan und geben ihn frei. Dann gehen die Angebote per E-Mail oder
+            SMS hinaus, ohne dass jemand telefonieren muss.
+          </p>
+          <figure class="shot shot-small">
+            <img src="einblick/luecke-freigeben.png" width="548" height="96" alt="Button „Plan freigeben und Angebote senden“" />
+            <figcaption>Ansicht mit Beispieldaten</figcaption>
+          </figure>
+          <p>Sagt jemand zu, ist der Termin gebucht und steht im Kalender.</p>
+          <figure class="shot">
+            <img src="einblick/luecke-angenommen.jpg" width="860" height="394" alt="Angebote der Lücke: 14:00 bis 15:00 Anna Test, angenommen. 15:00 bis 15:45 Ben Beispiel, Angebot läuft noch." />
+            <figcaption>Ansicht mit Beispieldaten</figcaption>
+          </figure>
+        </section>
+
+        <section id="automatisch" class="story-step">
+          <span class="story-time">Ganz von allein</span>
+          <h2>Oder: Sie behandeln einfach weiter</h2>
+          <p>
+            Wer möchte, schaltet den Modus „automatisch“ ein. Dann bietet PraxisSlot die frei gewordene Zeit ohne
+            Freigabe an, in derselben Minute, in der die Absage kommt.
+          </p>
+          <figure class="shot">
+            <img src="einblick/luecke-auto-kopf.jpg" width="860" height="362" alt="Lücke im Modus „automatisch“: Angebote gehen ohne Freigabe hinaus." />
+            <figcaption>Ansicht mit Beispieldaten</figcaption>
+          </figure>
+          <figure class="shot">
+            <img src="einblick/luecke-auto-verlauf.jpg" width="860" height="472" alt="Verlauf: 09:20 Lücke entstanden (Absage), PraxisSlot. 09:20 2 Angebote verschickt, PraxisSlot. 09:27 Anna Test hat angenommen, Termin gebucht." />
+            <figcaption>Ansicht mit Beispieldaten</figcaption>
+          </figure>
+          <p>Ob jemand zusagt, entscheiden am Ende die Patienten. Aber niemand in der Praxis muss dafür zum Telefon.</p>
+        </section>
+
+        <section id="erinnerung" class="story-step">
+          <span class="story-time">Am Vortag</span>
+          <h2>Die Erinnerung, die nichts verrät</h2>
+          <p>
+            Einen Tag vor dem Termin erinnert PraxisSlot Ihre Patienten, wenn sie eingewilligt haben. In der Nachricht
+            steht nur Datum, Uhrzeit und Ihre Praxis, nie die Terminart oder die Fachrichtung. Und immer ein Link, um
+            ohne Anruf abzusagen oder zu verschieben.
+          </p>
+          <div class="message-pair">
+            <figure class="message">
+              <span class="message-kind">SMS</span>
+              <p>Praxis Sonnenweg: Erinnerung an Ihren Termin Mi 11.11.2026, 08:30 Uhr. <u>Link</u></p>
+              <figcaption>Wortlaut aus PraxisSlot, mit Beispieldaten</figcaption>
+            </figure>
+            <figure class="message">
+              <span class="message-kind">E-Mail</span>
+              <p class="message-subject">Praxis Sonnenweg: Erinnerung an den Termin am Mi 11.11.2026</p>
+              <p>… wir erinnern an den Termin für Anna bei Praxis Sonnenweg.</p>
+              <p>Sie können nicht kommen? Bitte sagen Sie über den Link ab, dann kann die Praxis die Zeit anders vergeben.</p>
+              <figcaption>Wortlaut aus PraxisSlot, mit Beispieldaten, gekürzt</figcaption>
+            </figure>
+          </div>
+          <p>Jede Absage, die früh genug kommt, geht sofort an den Lückenfüller. Der Kreis schließt sich.</p>
+        </section>
+
+        <section id="buchung" class="story-step">
+          <span class="story-time">22 Uhr</span>
+          <h2>Ihre Patienten buchen selbst, Sie haben Feierabend</h2>
+          <p>
+            Über Ihre Website oder Ihre eigene Buchungsseite können Patienten rund um die Uhr buchen, ohne Konto und
+            ohne Anruf. Angeboten werden nur Zeiten, die zu Ihren Regeln passen.
+          </p>
+          <div class="phone-pair">
+            <figure class="shot shot-phone">
+              <img src="einblick/widget-terminart.jpg" width="560" height="1120" alt="Buchungsfenster der Praxis Sonnenweg auf dem Handy: Auswahl der Terminart." />
+              <figcaption>Ansicht mit Beispieldaten</figcaption>
+            </figure>
+            <figure class="shot shot-phone">
+              <img src="einblick/widget-zeiten.jpg" width="560" height="1120" alt="Buchungsfenster: „Wann passt es Ihnen?“ mit dem nächsten freien Termin und weiteren Zeiten." />
+              <figcaption>Ansicht mit Beispieldaten</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <aside class="story-end card">
+          <h2>Bald für Ihre Praxis</h2>
+          <p>
+            Zum Marktstart können Sie PraxisSlot 14 Tage kostenlos testen. Der Test endet von selbst, ohne Zahlungsdaten.
+            Wer auf der Warteliste steht, hört als Erstes davon.
+          </p>
+          <p><a class="btn btn-primary" href="./#warteliste">Zur Warteliste</a></p>
+        </aside>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <span>© 2026 PraxisSlot</span>
+        <nav aria-label="Rechtliches">
+          <a href="impressum.html">Impressum</a>
+          <a href="datenschutz.html">Datenschutz</a>
+          <button type="button" class="link-button" data-consent-settings>Cookie-Einstellungen</button>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>
