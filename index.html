@@ -194,13 +194,18 @@
       <section id="warteliste" class="waitlist">
         <div class="wrap">
           <div class="waitlist-box">
-            <div>
+            <div class="waitlist-intro">
               <span class="eyebrow">Warteliste</span>
               <h2>Seien Sie dabei, wenn PraxisSlot startet</h2>
               <p>
                 PraxisSlot ist bald so weit. Tragen Sie sich ein, dann hören Sie als Erstes von uns, sobald Sie
                 PraxisSlot 14 Tage kostenlos testen können.
               </p>
+              <ul class="waitlist-points">
+                <li>Sie erfahren als Erstes, wann es losgeht.</li>
+                <li>Zum Marktstart 14 Tage kostenlos testen.</li>
+                <li>Abmelden jederzeit mit einem Klick.</li>
+              </ul>
             </div>
             <form
               class="waitlist-form"
@@ -208,42 +213,77 @@
               action="https://t0f97cc8a.emailsys1a.net/294/2187/9c23970d49/subscribe/form.html"
               data-waitlist
               data-success="danke.html"
+              data-msg-firstname="Bitte geben Sie Ihren Vornamen ein."
+              data-msg-lastname="Bitte geben Sie Ihren Nachnamen ein."
               data-msg-empty="Bitte geben Sie Ihre E-Mail-Adresse ein."
               data-msg-invalid="Bitte prüfen Sie Ihre E-Mail-Adresse. Sie sollte so aussehen: name@praxis.de"
-              data-msg-rejected="Diese E-Mail-Adresse können wir nicht eintragen. Bitte prüfen Sie die Schreibweise."
+              data-msg-rejected="Diese Angaben können wir nicht eintragen. Bitte prüfen Sie die Schreibweise."
               data-msg-failed="Das hat gerade nicht geklappt. Bitte versuchen Sie es gleich noch einmal."
               novalidate
             >
-              <p class="waitlist-form__error" id="waitlist-error" role="alert" hidden></p>
-              <label class="waitlist-form__label" for="waitlist-email">E-Mail-Adresse</label>
-              <input
-                class="waitlist-form__input"
-                id="waitlist-email"
-                name="email"
-                type="email"
-                inputmode="email"
-                autocomplete="email"
-                autocapitalize="off"
-                spellcheck="false"
-                placeholder="name@praxis.de"
-                required
-                aria-describedby="waitlist-purpose"
-              />
+              <p class="waitlist-form__title">Kostenlos und unverbindlich</p>
+              <div class="waitlist-form__row">
+                <div class="waitlist-form__field">
+                  <label class="waitlist-form__label" for="waitlist-firstname">Vorname</label>
+                  <input
+                    class="waitlist-form__input"
+                    id="waitlist-firstname"
+                    name="firstname"
+                    type="text"
+                    autocomplete="given-name"
+                    placeholder="Vorname"
+                    maxlength="80"
+                    required
+                  />
+                </div>
+                <div class="waitlist-form__field">
+                  <label class="waitlist-form__label" for="waitlist-lastname">Nachname</label>
+                  <input
+                    class="waitlist-form__input"
+                    id="waitlist-lastname"
+                    name="lastname"
+                    type="text"
+                    autocomplete="family-name"
+                    placeholder="Nachname"
+                    maxlength="80"
+                    required
+                  />
+                </div>
+              </div>
+              <div class="waitlist-form__field">
+                <label class="waitlist-form__label" for="waitlist-email">E-Mail-Adresse</label>
+                <input
+                  class="waitlist-form__input"
+                  id="waitlist-email"
+                  name="email"
+                  type="email"
+                  inputmode="email"
+                  autocomplete="email"
+                  autocapitalize="off"
+                  spellcheck="false"
+                  placeholder="name@praxis.de"
+                  required
+                />
+              </div>
               <!-- Honeypot: invisible for people, bots tend to fill it. Never sent to rapidmail. -->
               <div class="waitlist-form__trap" aria-hidden="true">
                 <label for="waitlist-website">Website</label>
                 <input id="waitlist-website" name="website" type="text" tabindex="-1" autocomplete="off" />
               </div>
+              <p class="waitlist-form__error" id="waitlist-error" role="alert" hidden></p>
+              <button class="waitlist-form__button" type="submit">
+                <span>Auf die Warteliste</span>
+                <svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18">
+                  <path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </button>
               <p class="waitlist-form__purpose" id="waitlist-purpose">
                 Wir schreiben Ihnen, sobald PraxisSlot startet, und gelegentlich zu Neuigkeiten rund um PraxisSlot.
                 Abmelden können Sie sich jederzeit über den Link in jeder E-Mail.
               </p>
-              <button class="btn waitlist-form__button" type="submit">
-                <span>Auf die Warteliste</span>
-              </button>
               <p class="waitlist-form__legal">
                 Für den Versand nutzen wir rapidmail (Server in Deutschland). Mit Ihrer Anmeldung stimmen Sie zu,
-                dass Ihre E-Mail-Adresse an rapidmail übermittelt wird. Beachten Sie bitte auch die
+                dass Ihr Name und Ihre E-Mail-Adresse an rapidmail übermittelt werden. Beachten Sie bitte auch die
                 <a href="https://www.rapidmail.de/agb" rel="noopener" target="_blank">AGB von rapidmail</a> und unsere
                 <a href="datenschutz.html#warteliste">Datenschutzerklärung</a>.
               </p>
