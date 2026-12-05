@@ -2,11 +2,11 @@
  * PraxisSlot website: our own waitlist form, sent to rapidmail (form 2187, double opt-in).
  *
  * - No third-party script and no iframe: the page loads nothing from rapidmail. Only when the
- *   visitor presses the button does the browser send the e-mail address to rapidmail.
+ *   visitor presses the button does the browser send name and e-mail address to rapidmail.
  * - Sent like rapidmail's own embed script: POST with FormData, headers Accept: application/json
  *   and X-Requested-With (rapidmail allows this from any origin). Answers: 200/201 = accepted,
  *   422 = validation_messages, anything else = failure.
- * - Only the field "email" is sent. Bot protection without a captcha: a honeypot field and a
+ * - Only the fields "firstname", "lastname" and "email" are sent. Bot protection without a captcha: a honeypot field and a
  *   minimum time on the page (faster submits wait, nothing is dropped); the confirmation e-mail
  *   (double opt-in) remains the real guard.
  * - On success the visitor goes to the thank-you page; consent.js counts the event there
@@ -26,7 +26,11 @@
   for (var i = 0; i < forms.length; i++) setUp(forms[i]);
 
   function setUp(form) {
-    var input = form.querySelector('input[name="email"]');
+    var fields = {
+      firstname: form.querySelector('input[name="firstname"]'),
+      lastname: form.querySelector('input[name="lastname"]'),
+      email: form.querySelector('input[name="email"]')
+    };
     var trap = form.querySelector('input[name="website"]');
     var button = form.querySelector('button[type="submit"]');
     var error = form.querySelector('[role="alert"]');
@@ -36,20 +40,32 @@
       return form.getAttribute('data-msg-' + key) || '';
     }
 
-    function showError(text) {
+    function markInvalid(input) {
+      for (var name in fields) {
+        if (!fields[name]) continue;
+        if (fields[name] === input) {
+          fields[name].setAttribute('aria-invalid', 'true');
+          fields[name].setAttribute('aria-describedby', error.id);
+        } else {
+          fields[name].removeAttribute('aria-invalid');
+          fields[name].removeAttribute('aria-describedby');
+        }
+      }
+    }
+
+    function showError(text, input) {
       error.textContent = text;
       error.hidden = false;
-      input.setAttribute('aria-invalid', 'true');
-      input.setAttribute('aria-describedby', error.id + ' ' + 'waitlist-purpose');
-      // Keep the message in view (above the button), even on small screens.
+      markInvalid(input || null);
+      // The message sits right above the button; keep it in view, even on small screens.
       if (error.scrollIntoView) error.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+      if (input) input.focus();
     }
 
     function clearError() {
       error.hidden = true;
       error.textContent = '';
-      input.removeAttribute('aria-invalid');
-      input.setAttribute('aria-describedby', 'waitlist-purpose');
+      markInvalid(null);
     }
 
     function setBusy(state) {
@@ -62,25 +78,26 @@
       window.location.href = form.getAttribute('data-success') || 'danke.html';
     }
 
-    input.addEventListener('input', function () {
-      if (!error.hidden) clearError();
-    });
+    for (var name in fields) {
+      if (!fields[name]) continue;
+      fields[name].addEventListener('input', function () {
+        if (!error.hidden) clearError();
+      });
+    }
 
     form.addEventListener('submit', function (event) {
       event.preventDefault();
       if (busy) return;
 
-      var email = input.value.trim();
-      if (!email) {
-        showError(msg('empty'));
-        input.focus();
-        return;
-      }
-      if (!EMAIL.test(email)) {
-        showError(msg('invalid'));
-        input.focus();
-        return;
-      }
+      var values = {
+        firstname: fields.firstname ? fields.firstname.value.trim() : '',
+        lastname: fields.lastname ? fields.lastname.value.trim() : '',
+        email: fields.email.value.trim()
+      };
+      if (fields.firstname && !values.firstname) return showError(msg('firstname'), fields.firstname);
+      if (fields.lastname && !values.lastname) return showError(msg('lastname'), fields.lastname);
+      if (!values.email) return showError(msg('empty'), fields.email);
+      if (!EMAIL.test(values.email)) return showError(msg('invalid'), fields.email);
       clearError();
 
       // Honeypot filled: probably a bot. Behave as if it worked, but send nothing.
@@ -99,13 +116,15 @@
       // who really is that quick only sees the button busy a moment longer, nothing is lost.
       var wait = Math.max(0, MIN_MS_ON_PAGE - (Date.now() - started));
       window.setTimeout(function () {
-        send(email);
+        send(values);
       }, wait);
     });
 
-    function send(email) {
+    function send(values) {
       var body = new FormData();
-      body.append('email', email);
+      if (values.firstname) body.append('firstname', values.firstname);
+      if (values.lastname) body.append('lastname', values.lastname);
+      body.append('email', values.email);
 
       window
         .fetch(form.action, {
