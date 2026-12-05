@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://connect.facebook.net; connect-src 'self' https://www.facebook.com https://connect.facebook.net; img-src 'self' data: https://www.facebook.com; frame-src 'self' https://t0f97cc8a.emailsys1a.net; style-src 'self'; font-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none'" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://connect.facebook.net; connect-src 'self' https://t0f97cc8a.emailsys1a.net https://www.facebook.com https://connect.facebook.net; img-src 'self' data: https://www.facebook.com; frame-src 'self'; style-src 'self'; font-src 'self'; base-uri 'self'; form-action https://t0f97cc8a.emailsys1a.net; object-src 'none'" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <title>PraxisSlot – Terminvergabe für Privatpraxen</title>
     <meta name="description" content="PraxisSlot vergibt die Termine Ihrer Privatpraxis und füllt abgesagte Zeit wieder auf. Ihre Patienten buchen selbst, Sie behandeln in Ruhe. Jetzt auf die Warteliste." />
@@ -11,6 +11,7 @@
     <link rel="preload" href="fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="styles.css" />
     <script src="consent.js" defer></script>
+    <script src="warteliste.js" defer></script>
   </head>
   <body>
     <a class="skip" href="#inhalt">Zum Inhalt springen</a>
@@ -200,17 +201,53 @@
                 PraxisSlot ist bald so weit. Tragen Sie sich ein, dann hören Sie als Erstes von uns, sobald Sie
                 PraxisSlot 14 Tage kostenlos testen können.
               </p>
-              <p class="waitlist-note">
-                Wir fragen nur Ihre E-Mail-Adresse ab. Formular und Versand laufen über rapidmail
-                (Server in Deutschland), der Schutz vor Bots über CaptchaFox. Abmelden können Sie sich jederzeit.
-                Mehr dazu in der <a href="datenschutz.html#warteliste">Datenschutzerklärung</a>.
-              </p>
             </div>
-            <iframe
-              src="https://t0f97cc8a.emailsys1a.net/294/2187/9c23970d49/subscribe/form.html"
-              title="Formular: Auf die Warteliste"
-              loading="lazy"
-            ></iframe>
+            <form
+              class="waitlist-form"
+              method="post"
+              action="https://t0f97cc8a.emailsys1a.net/294/2187/9c23970d49/subscribe/form.html"
+              data-waitlist
+              data-success="danke.html"
+              data-msg-empty="Bitte geben Sie Ihre E-Mail-Adresse ein."
+              data-msg-invalid="Bitte prüfen Sie Ihre E-Mail-Adresse. Sie sollte so aussehen: name@praxis.de"
+              data-msg-rejected="Diese E-Mail-Adresse können wir nicht eintragen. Bitte prüfen Sie die Schreibweise."
+              data-msg-failed="Das hat gerade nicht geklappt. Bitte versuchen Sie es gleich noch einmal."
+              novalidate
+            >
+              <p class="waitlist-form__error" id="waitlist-error" role="alert" hidden></p>
+              <label class="waitlist-form__label" for="waitlist-email">E-Mail-Adresse</label>
+              <input
+                class="waitlist-form__input"
+                id="waitlist-email"
+                name="email"
+                type="email"
+                inputmode="email"
+                autocomplete="email"
+                autocapitalize="off"
+                spellcheck="false"
+                placeholder="name@praxis.de"
+                required
+                aria-describedby="waitlist-purpose"
+              />
+              <!-- Honeypot: invisible for people, bots tend to fill it. Never sent to rapidmail. -->
+              <div class="waitlist-form__trap" aria-hidden="true">
+                <label for="waitlist-website">Website</label>
+                <input id="waitlist-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+              </div>
+              <p class="waitlist-form__purpose" id="waitlist-purpose">
+                Wir schreiben Ihnen, sobald PraxisSlot startet, und gelegentlich zu Neuigkeiten rund um PraxisSlot.
+                Abmelden können Sie sich jederzeit über den Link in jeder E-Mail.
+              </p>
+              <button class="btn waitlist-form__button" type="submit">
+                <span>Auf die Warteliste</span>
+              </button>
+              <p class="waitlist-form__legal">
+                Für den Versand nutzen wir rapidmail (Server in Deutschland). Mit Ihrer Anmeldung stimmen Sie zu,
+                dass Ihre E-Mail-Adresse an rapidmail übermittelt wird. Beachten Sie bitte auch die
+                <a href="https://www.rapidmail.de/agb" rel="noopener" target="_blank">AGB von rapidmail</a> und unsere
+                <a href="datenschutz.html#warteliste">Datenschutzerklärung</a>.
+              </p>
+            </form>
           </div>
         </div>
       </section>

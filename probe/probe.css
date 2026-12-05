@@ -1094,14 +1094,88 @@ a {
   border: 1px solid var(--lime-border);
   border-radius: var(--r-surface);
   box-shadow: 0 30px 60px -36px rgb(63 79 20 / 0.45);
-  padding: 8px;
+  position: relative;
 }
-.ps-close__form iframe {
-  display: block;
+
+/* Waitlist form: our own markup, sent to rapidmail by warteliste.js */
+.ps-waitlist {
+  display: grid;
+  gap: 12px;
+  padding: clamp(20px, 3vw, 32px);
+}
+.ps-waitlist__label {
+  font-weight: 700;
+  font-size: 15px;
+}
+.ps-waitlist__input {
   width: 100%;
-  height: 700px;
-  border: 0;
-  border-radius: 8px;
+  min-height: 54px;
+  padding: 0 16px;
+  border: 1.5px solid #cfccc4;
+  border-radius: var(--r-btn);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 17px; /* 16px or more: no zoom on iPhone */
+  transition: border-color 160ms var(--ease), box-shadow 160ms var(--ease);
+}
+.ps-waitlist__input::placeholder {
+  color: #9a9d95;
+}
+.ps-waitlist__input:focus {
+  outline: none;
+  border-color: var(--ink);
+  box-shadow: 0 0 0 4px rgb(184 217 74 / 0.45);
+}
+.ps-waitlist__input[aria-invalid='true'] {
+  border-color: #b42318;
+}
+.ps-waitlist__error {
+  margin: 0;
+  padding: 12px 14px;
+  border-radius: var(--r-btn);
+  background: #fdecea;
+  border: 1px solid #f3b8b1;
+  color: #8a1c12;
+  font-size: 15px;
+  font-weight: 600;
+}
+.ps-waitlist__error[hidden] {
+  display: none;
+}
+.ps-waitlist__purpose {
+  margin: 4px 0 0;
+  font-size: 15px;
+  color: #4a4f45;
+}
+.ps-waitlist__button {
+  width: 100%;
+  margin-top: 4px;
+}
+.ps-waitlist__button:disabled {
+  cursor: progress;
+  opacity: 0.7;
+  transform: none;
+}
+.ps-waitlist.is-busy .ps-waitlist__button span::after {
+  content: ' …';
+}
+.ps-waitlist__legal {
+  margin: 2px 0 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.ps-waitlist__legal a {
+  color: inherit;
+}
+/* honeypot: out of sight and out of the tab order */
+.ps-waitlist__trap {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
 }
 
 /* ---------- Footer ---------- */
@@ -1369,9 +1443,6 @@ a {
   .ps-peak__note {
     margin-top: 8px;
     font-size: 12px;
-  }
-  .ps-close__form iframe {
-    height: 900px;
   }
 }
 

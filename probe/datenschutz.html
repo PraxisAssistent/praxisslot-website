@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://connect.facebook.net; connect-src 'self' https://www.facebook.com https://connect.facebook.net; img-src 'self' data: https://www.facebook.com; frame-src 'self' https://t0f97cc8a.emailsys1a.net; style-src 'self'; font-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none'" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://connect.facebook.net; connect-src 'self' https://www.facebook.com https://connect.facebook.net; img-src 'self' data: https://www.facebook.com; frame-src 'self'; style-src 'self'; font-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none'" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <title>Datenschutzerklärung – PraxisSlot</title>
     <meta name="robots" content="noindex" />
@@ -51,8 +51,9 @@
           <ul>
             <li>Die Website wird über GitHub Pages ausgeliefert.</li>
             <li>
-              Für die Warteliste fragen wir nur Ihre E-Mail-Adresse ab. Formular und E-Mails laufen über rapidmail
-              (Server in Deutschland), der Schutz vor Bots über CaptchaFox.
+              Für die Warteliste fragen wir nur Ihre E-Mail-Adresse ab. Erst beim Absenden geht sie an rapidmail
+              (Server in Deutschland), das auch die E-Mails verschickt. Beim Aufruf der Seite lädt nichts von
+              rapidmail.
             </li>
             <li>
               Das Meta-Pixel laden wir nur, wenn Sie im Banner eingewilligt haben. Ohne Einwilligung geht nichts an
@@ -90,9 +91,10 @@
             Wenn Sie sich in die Warteliste eintragen, schreiben wir Ihnen, sobald PraxisSlot startet, und
             gelegentlich zu Neuigkeiten rund um PraxisSlot. Dafür nutzen wir rapidmail, einen Dienst der Positive
             Group Deutschland GmbH, Ingeborg-Krummer-Schroth-Straße 18a, 79106 Freiburg, Deutschland. Das Formular
-            auf unserer Website wird als eingebettetes Fenster (iframe) direkt von einem Server von rapidmail
-            (t0f97cc8a.emailsys1a.net) geladen. Dabei erhält rapidmail Ihre IP-Adresse und technische Angaben zu
-            Ihrem Browser.
+            ist Teil unserer Website; beim Aufruf der Seite wird nichts von rapidmail geladen. Erst wenn Sie auf
+            „Auf die Warteliste“ klicken, sendet Ihr Browser Ihre E-Mail-Adresse direkt an einen Server von
+            rapidmail (t0f97cc8a.emailsys1a.net). Dabei erhält rapidmail auch Ihre IP-Adresse und technische
+            Angaben zu Ihrem Browser.
           </p>
           <p>
             <strong>Verarbeitete Daten:</strong> Ihre E-Mail-Adresse sowie Zeitpunkt und IP-Adresse von Anmeldung und
@@ -116,19 +118,15 @@
             <strong>Auftragsverarbeitung:</strong> Mit rapidmail besteht ein Vertrag zur Auftragsverarbeitung nach
             Art. 28 DSGVO. rapidmail verarbeitet die Daten auf Servern in Deutschland und laut Vertrag nur in der
             EU bzw. im EWR. Unterauftragnehmer von rapidmail sind die uvensys GmbH (Server-Hosting in Deutschland),
-            die Scoria Labs GmbH (CaptchaFox, siehe unten) und die Gleap GmbH, Österreich (Support-Werkzeug von
+            die Scoria Labs GmbH (CaptchaFox; auf unserer Website nicht eingesetzt) und die Gleap GmbH, Österreich (Support-Werkzeug von
             rapidmail). Weitere Informationen:
             <a href="https://www.rapidmail.de/datenschutz">Datenschutzerklärung von rapidmail</a>.
           </p>
           <p>
-            <strong>Schutz vor Bots (CaptchaFox):</strong> Damit niemand fremde Adressen massenhaft einträgt, prüft
-            das Formular mit CaptchaFox, ob ein Mensch es ausfüllt. CaptchaFox ist ein Dienst der Scoria Labs GmbH,
-            Hallbergmoos, Deutschland, und wird von rapidmail als Unterauftragnehmer eingesetzt. Beim Laden des
-            Formulars und bei der Prüfung werden Ihre IP-Adresse, technische Angaben zu Browser und Gerät und Ihre
-            Interaktion mit dem Prüffeld verarbeitet. Rechtsgrundlage ist unser berechtigtes Interesse, die
-            Warteliste vor Missbrauch zu schützen (Art. 6 Abs. 1 lit. f DSGVO); soweit dabei Informationen in
-            Ihrem Browser gelesen werden, ist das für die von Ihnen gewünschte Eintragung unbedingt erforderlich
-            (§ 25 Abs. 2 Nr. 2 TDDDG).
+            <strong>Schutz vor Bots:</strong> Damit niemand fremde Adressen massenhaft einträgt, enthält das Formular
+            ein für Menschen unsichtbares Feld und eine kurze Mindestwartezeit. Beides prüft ein Skript in Ihrem
+            Browser; dabei wird nichts gespeichert und nichts zusätzlich übermittelt. Der wichtigste Schutz bleibt die
+            Bestätigung per E-Mail: Ohne Ihren Klick stehen Sie nicht auf der Warteliste.
           </p>
 
           <h2>6. Meta-Pixel</h2>
