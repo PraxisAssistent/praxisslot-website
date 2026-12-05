@@ -6,7 +6,7 @@
  * - Sent like rapidmail's own embed script: POST with FormData, headers Accept: application/json
  *   and X-Requested-With (rapidmail allows this from any origin). Answers: 200/201 = accepted,
  *   422 = validation_messages, anything else = failure.
- * - Only the fields "firstname", "lastname" and "email" are sent. Bot protection without a captcha: a honeypot field and a
+ * - Only the fields "firstname", "lastname" (both optional, sent only when filled in) and "email" are sent. Bot protection without a captcha: a honeypot field and a
  *   minimum time on the page (faster submits wait, nothing is dropped); the confirmation e-mail
  *   (double opt-in) remains the real guard.
  * - On success the visitor goes to the thank-you page; consent.js counts the event there
@@ -94,8 +94,6 @@
         lastname: fields.lastname ? fields.lastname.value.trim() : '',
         email: fields.email.value.trim()
       };
-      if (fields.firstname && !values.firstname) return showError(msg('firstname'), fields.firstname);
-      if (fields.lastname && !values.lastname) return showError(msg('lastname'), fields.lastname);
       if (!values.email) return showError(msg('empty'), fields.email);
       if (!EMAIL.test(values.email)) return showError(msg('invalid'), fields.email);
       clearError();

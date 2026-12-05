@@ -213,8 +213,6 @@
               action="https://t0f97cc8a.emailsys1a.net/294/2187/9c23970d49/subscribe/form.html"
               data-waitlist
               data-success="danke.html"
-              data-msg-firstname="Bitte geben Sie Ihren Vornamen ein."
-              data-msg-lastname="Bitte geben Sie Ihren Nachnamen ein."
               data-msg-empty="Bitte geben Sie Ihre E-Mail-Adresse ein."
               data-msg-invalid="Bitte prüfen Sie Ihre E-Mail-Adresse. Sie sollte so aussehen: name@praxis.de"
               data-msg-rejected="Diese Angaben können wir nicht eintragen. Bitte prüfen Sie die Schreibweise."
@@ -224,7 +222,7 @@
               <p class="waitlist-form__title">Kostenlos und unverbindlich</p>
               <div class="waitlist-form__row">
                 <div class="waitlist-form__field">
-                  <label class="waitlist-form__label" for="waitlist-firstname">Vorname</label>
+                  <label class="waitlist-form__label" for="waitlist-firstname">Vorname <span class="waitlist-form__optional">(freiwillig)</span></label>
                   <input
                     class="waitlist-form__input"
                     id="waitlist-firstname"
@@ -233,11 +231,10 @@
                     autocomplete="given-name"
                     placeholder="Vorname"
                     maxlength="80"
-                    required
                   />
                 </div>
                 <div class="waitlist-form__field">
-                  <label class="waitlist-form__label" for="waitlist-lastname">Nachname</label>
+                  <label class="waitlist-form__label" for="waitlist-lastname">Nachname <span class="waitlist-form__optional">(freiwillig)</span></label>
                   <input
                     class="waitlist-form__input"
                     id="waitlist-lastname"
@@ -246,12 +243,11 @@
                     autocomplete="family-name"
                     placeholder="Nachname"
                     maxlength="80"
-                    required
                   />
                 </div>
               </div>
               <div class="waitlist-form__field">
-                <label class="waitlist-form__label" for="waitlist-email">E-Mail-Adresse</label>
+                <label class="waitlist-form__label" for="waitlist-email">E-Mail-Adresse <span class="waitlist-form__required" aria-hidden="true">*</span></label>
                 <input
                   class="waitlist-form__input"
                   id="waitlist-email"
@@ -278,12 +274,13 @@
                 </svg>
               </button>
               <p class="waitlist-form__purpose" id="waitlist-purpose">
-                Wir schreiben Ihnen, sobald PraxisSlot startet, und gelegentlich zu Neuigkeiten rund um PraxisSlot.
+                Pflicht ist nur Ihre E-Mail-Adresse. Ihren Namen nutzen wir, wenn Sie ihn angeben, nur für die
+                persönliche Anrede. Wir schreiben Ihnen, sobald PraxisSlot startet, und gelegentlich zu Neuigkeiten rund um PraxisSlot.
                 Abmelden können Sie sich jederzeit über den Link in jeder E-Mail.
               </p>
               <p class="waitlist-form__legal">
                 Für den Versand nutzen wir rapidmail (Server in Deutschland). Mit Ihrer Anmeldung stimmen Sie zu,
-                dass Ihr Name und Ihre E-Mail-Adresse an rapidmail übermittelt werden. Beachten Sie bitte auch die
+                dass Ihre E-Mail-Adresse und, falls angegeben, Ihr Name an rapidmail übermittelt werden. Beachten Sie bitte auch die
                 <a href="https://www.rapidmail.de/agb" rel="noopener" target="_blank">AGB von rapidmail</a> und unsere
                 <a href="datenschutz.html#warteliste">Datenschutzerklärung</a>.
               </p>
