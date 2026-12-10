@@ -2011,6 +2011,21 @@
   text-align: left;
   margin-top: 2rem;
 }
+/* 24/7 section: same parts as the reminders, mirrored and on a quiet background */
+.s-reach {
+  background: var(--surface-subtle);
+}
+.s-reach .s-remind__note {
+  max-width: var(--wrap);
+}
+@media (min-width: 901px) {
+  .s-reach .s-remind__grid {
+    grid-template-columns: 0.9fr 1.1fr;
+  }
+  .s-reach .s-remind__copy {
+    order: 2;
+  }
+}
 @media (max-width: 900px) {
   .s-remind__grid {
     grid-template-columns: 1fr;
