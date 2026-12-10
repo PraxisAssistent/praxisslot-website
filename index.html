@@ -236,10 +236,15 @@
             <div class="calc__result" aria-live="polite">
               <p class="calc__big"><span data-calc-hours>88</span> Stunden</p>
               <p>stehen in Ihrer Praxis im Jahr leer. Das sind <strong data-calc-money>8.096 €</strong> Honorar, die nie auf einer Rechnung stehen.</p>
-              <p class="calc__break">
-                PraxisSlot kostet mit einem Behandler 590 € im Jahr (netto). Es hat sich bezahlt gemacht, sobald es
-                <strong data-calc-break>7</strong> dieser Absagen im Jahr wieder belegt.
-              </p>
+              <div class="calc__break">
+                <p data-calc-break-text>
+                  PraxisSlot kostet mit einem Behandler 590 € im Jahr (netto). Von Ihren
+                  <strong><span data-calc-count>88</span> Absagen</strong> im Jahr muss es nur
+                  <strong data-calc-break>7</strong> wieder belegen, dann hat es sich bezahlt gemacht.
+                </p>
+                <div class="calc__dots" data-calc-dots aria-hidden="true"></div>
+                <p class="calc__ratio" data-calc-ratio>Das ist nur jede <strong>12.</strong> Absage.</p>
+              </div>
             </div>
             <p class="s-small" id="calc-note">
               Rechenbeispiel. Wie viele Lücken PraxisSlot bei Ihnen füllt, können wir nicht versprechen. Es hängt

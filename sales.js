@@ -227,7 +227,34 @@
       out('[data-calc-out="weeks"]', String(weeks));
       out('[data-calc-hours]', Math.round(hours).toLocaleString('de-DE'));
       out('[data-calc-money]', euro(hours * fee));
-      out('[data-calc-break]', String(Math.ceil(590 / perGap)));
+      var count = Math.round(cancel * weeks);
+      var need = Math.ceil(590 / perGap);
+      var enough = need < count;
+      var text = calc.querySelector('[data-calc-break-text]');
+      if (text) {
+        text.innerHTML = enough
+          ? 'PraxisSlot kostet mit einem Behandler 590 € im Jahr (netto). Von Ihren <strong>' +
+            count.toLocaleString('de-DE') +
+            ' Absagen</strong> im Jahr muss es nur <strong>' +
+            need +
+            '</strong> wieder belegen, dann hat es sich bezahlt gemacht.'
+          : 'PraxisSlot kostet mit einem Behandler 590 € im Jahr (netto). Bei <strong>' +
+            count.toLocaleString('de-DE') +
+            ' Absagen</strong> im Jahr trägt es sich nicht allein über gefüllte Lücken.';
+      }
+      var ratio = calc.querySelector('[data-calc-ratio]');
+      if (ratio) {
+        ratio.hidden = !enough;
+        if (enough) ratio.innerHTML = 'Das ist nur jede <strong>' + Math.floor(count / need) + '.</strong> Absage.';
+      }
+      var dots = calc.querySelector('[data-calc-dots]');
+      if (dots) {
+        while (dots.children.length < count) dots.appendChild(document.createElement('i'));
+        while (dots.children.length > count) dots.removeChild(dots.lastChild);
+        Array.prototype.forEach.call(dots.children, function (d, i) {
+          d.className = i < need ? 'is-paid' : '';
+        });
+      }
       Array.prototype.forEach.call(calc.querySelectorAll('input[type="range"]'), function (r) {
         var min = parseFloat(r.min);
         var max = parseFloat(r.max);
@@ -247,7 +274,12 @@
       demoTimer = null;
       calc.classList.add('is-touched');
       var hint = calc.querySelector('[data-calc-hint]');
-      if (hint) hint.classList.add('is-done');
+      if (hint && !hint.classList.contains('is-done')) {
+        hint.classList.add('is-done');
+        window.setTimeout(function () {
+          hint.hidden = true;
+        }, 500);
+      }
       var f = calc.querySelector('.calc__field.is-demo');
       if (f) f.classList.remove('is-demo');
     };
