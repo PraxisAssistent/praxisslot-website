@@ -2247,3 +2247,37 @@
     animation: none !important;
   }
 }
+
+/* Calculator: how few of all cancellations pay for PraxisSlot */
+.calc__break p {
+  margin: 0;
+}
+.calc__dots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 0.9rem 0 0.6rem;
+}
+.calc__dots i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.16);
+  transition: background 0.25s, transform 0.25s;
+}
+.calc__dots i.is-paid {
+  background: var(--lime);
+  transform: scale(1.15);
+  box-shadow: 0 0 8px rgba(184, 217, 74, 0.6);
+}
+.calc__ratio {
+  margin: 0;
+  font-size: 0.95rem;
+  color: #c3c8cf;
+}
+.calc__ratio strong {
+  color: var(--lime);
+}
+.hint[hidden] {
+  display: none;
+}
