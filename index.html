@@ -5,19 +5,22 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://connect.facebook.net; connect-src 'self' https://t0f97cc8a.emailsys1a.net https://www.facebook.com https://connect.facebook.net; img-src 'self' data: https://www.facebook.com; frame-src 'self'; style-src 'self'; font-src 'self'; base-uri 'self'; form-action https://t0f97cc8a.emailsys1a.net; object-src 'none'" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
-    <title>PraxisSlot – Terminvergabe für Privatpraxen</title>
-    <meta name="description" content="PraxisSlot vergibt die Termine Ihrer Privatpraxis und füllt abgesagte Zeit wieder auf. Ihre Patienten buchen selbst, Sie behandeln in Ruhe. Jetzt auf die Warteliste." />
+    <title>PraxisSlot – Online-Terminbuchung für Heilpraktiker und Privatpraxen</title>
+    <meta name="description" content="Online-Terminbuchung für Heilpraktiker und Privatpraxen: PraxisSlot vergibt Ihre Termine und bietet abgesagte Zeit sofort Wartenden an. Ohne Telefon. Jetzt auf die Warteliste." />
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
     <link rel="preload" href="fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="fonts/source-serif-4-latin-400-italic.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="sales.css" />
     <script src="consent.js" defer></script>
     <script src="warteliste.js" defer></script>
     <script src="preise.js" defer></script>
+    <script src="sales.js" defer></script>
   </head>
-  <body>
+  <body class="sales">
     <a class="skip" href="#inhalt">Zum Inhalt springen</a>
 
-    <header class="site-header">
+    <header class="site-header s-header">
       <div class="wrap">
         <a class="logo" href="./" aria-label="PraxisSlot – Startseite">
           <svg viewBox="0 0 48 48" aria-hidden="true">
@@ -30,169 +33,626 @@
           <span>Praxis<span class="logo-soft">Slot</span></span>
         </a>
         <nav class="site-nav" aria-label="Hauptnavigation">
-          <a href="#nutzen">Ihr Nutzen</a>
-          <a href="#fuer-wen">Für wen</a>
-          <a href="#datenschutz">Datenschutz</a>
+          <a href="#taxameter">Was eine Absage kostet</a>
+          <a href="#so-gehts">So funktioniert’s</a>
           <a href="#preise">Preise</a>
-          <a href="#warteliste">Warteliste</a>
+          <a href="#fragen">Fragen</a>
         </nav>
+        <a class="btn btn-primary s-header__cta" href="#warteliste">Auf die Warteliste</a>
       </div>
     </header>
 
     <main id="inhalt">
-      <div class="hero">
-        <div class="wrap">
-          <div>
-            <span class="badge">Bald verfügbar · Warteliste offen</span>
-            <h1>Abgesagt? <span>Schon wieder belegt.</span></h1>
-            <p class="lead">
-              PraxisSlot vergibt die Termine Ihrer Privatpraxis und füllt abgesagte Zeit wieder auf, meist bevor
-              Sie es merken. Ihre Patienten buchen, verschieben und sagen selbst ab. Sie behandeln in Ruhe.
+      <!-- 1 · Hero -->
+      <section class="s-hero" aria-labelledby="hero-title">
+        <div class="s-hero__glow" aria-hidden="true"></div>
+        <div class="wrap s-hero__grid">
+          <div class="s-hero__copy">
+            <p class="s-pill"><span class="s-pill__dot" aria-hidden="true"></span>Online-Terminbuchung für Heilpraktiker und Privatpraxen</p>
+            <h1 id="hero-title">Abgesagt? <em>Schon wieder belegt.</em></h1>
+            <p class="s-hero__lead">
+              PraxisSlot vergibt die Termine Ihrer Praxis wie eine erfahrene Empfangskraft. Und wenn jemand absagt,
+              bietet es die frei gewordene Zeit sofort den Richtigen an. Sie behandeln weiter. Das Telefon bleibt still.
             </p>
-            <div class="actions">
-              <a class="btn btn-primary" href="#warteliste">Auf die Warteliste</a>
-              <a class="btn btn-ghost" href="#nutzen">Was Sie davon haben</a>
+            <div class="s-hero__actions">
+              <a class="btn btn-primary s-btn-sweep" href="#warteliste">Auf die Warteliste</a>
+              <a class="btn btn-ghost" href="#taxameter">Erst ansehen, wie es geht</a>
             </div>
+            <ul class="s-checks" aria-label="Gut zu wissen">
+              <li>Auch ohne Empfangskraft</li>
+              <li>Ihre Praxissoftware bleibt</li>
+              <li>14 Tage kostenlos testen</li>
+            </ul>
           </div>
 
-          <figure class="dayplan" aria-label="Beispiel: Eine Absage wird mit zwei kürzeren Terminen neu belegt">
-            <div class="dayplan-head">
-              <strong>Dienstag</strong>
-              <span>Behandlungsraum 1</span>
+          <figure class="s-hero__stage" aria-label="Beispielhafte Darstellung: Eine Absage am Morgen wird ohne Anruf neu belegt">
+            <div class="s-hero__photo" data-depth="0.06">
+              <img src="bilder/raum.jpg" srcset="bilder/raum-760.jpg 760w, bilder/raum.jpg 1440w" sizes="(max-width: 900px) 100vw, 640px" width="1440" height="960" alt="Ein ruhiger Behandlungsraum im Altbau mit Liege, Pflanze und Abendsonne." fetchpriority="high" />
             </div>
-            <div class="slots">
-              <time>08:30</time>
-              <div class="slot"><b>Folgetermin</b><small>45 Min.</small></div>
-              <time>09:15</time>
-              <div class="slot freed"><b>Erstbehandlung</b><small>90 Min. · abgesagt</small></div>
-              <time></time>
-              <div class="split">
-                <div class="slot new"><b>Folgetermin</b><small>45 Min. · aus der Warteliste</small></div>
-                <div class="slot new"><b>Kontrolle</b><small>45 Min. · online gebucht</small></div>
-              </div>
-              <time>10:45</time>
-              <div class="slot"><b>Folgetermin</b><small>45 Min.</small></div>
+            <div class="s-note-card s-note-card--1" data-depth="0.16">
+              <span class="s-note-card__dot s-note-card__dot--loss" aria-hidden="true"></span>
+              <span class="s-note-card__time">07:12 · Absage</span>
+              <strong>Dienstag, 10:30 Uhr</strong>
+              <small>90 Minuten frei</small>
             </div>
-            <figcaption class="dayplan-note">
-              Aus 90 freien Minuten werden zwei Termine statt Leerlauf.
-            </figcaption>
+            <div class="s-note-card s-note-card--2" data-depth="0.24">
+              <span class="s-note-card__dot" aria-hidden="true"></span>
+              <span class="s-note-card__time">07:12 · Plan steht</span>
+              <strong>2 Termine passen in die Lücke</strong>
+              <small>Warteliste und Vorziehen</small>
+            </div>
+            <div class="s-note-card s-note-card--3" data-depth="0.32">
+              <span class="s-note-card__dot s-note-card__dot--ok" aria-hidden="true"></span>
+              <span class="s-note-card__time">07:31 · Zusage</span>
+              <strong>Termin gebucht</strong>
+              <small>Steht schon im Kalender</small>
+            </div>
+            <div class="s-note-card s-note-card--4" data-depth="0.2">
+              <span class="s-note-card__time">21:47 · Online gebucht</span>
+              <strong>Donnerstag, 16:00 Uhr</strong>
+            </div>
+            <figcaption class="s-caption s-caption--dark">Beispielhafte Darstellung</figcaption>
           </figure>
         </div>
-      </div>
+      </section>
 
-      <section id="nutzen">
-        <div class="wrap">
-          <div class="section-intro">
-            <span class="eyebrow">Ihr Nutzen</span>
-            <h2>Mehr Zeit für Ihre Patienten, weniger für den Kalender</h2>
-            <p>
-              PraxisSlot übernimmt die Terminvergabe wie eine erfahrene Empfangskraft: rund um die Uhr, nach den
-              Regeln Ihrer Praxis.
+      <!-- 2 · Pain -->
+      <section id="absage" class="s-pain">
+        <div class="wrap s-pain__grid">
+          <div class="s-pain__text s-prose">
+            <h2 class="rv">Kennen Sie diesen Dienstag?</h2>
+            <p class="rv">
+              7:12 Uhr. Sie stehen in der Küche, der Kaffee ist noch zu heiß. Das Handy brummt. Eine Patientin sagt ab.
+              Für heute, 10:30 Uhr. Neunzig Minuten.
             </p>
+            <p class="rv">Sie wissen, was jetzt kommt. Sie wissen es, weil es letzte Woche genauso war.</p>
+            <p class="rv">
+              Sie suchen die Liste mit den Patienten, die gern früher kommen wollten. Die auf dem Zettel. Oder war es im
+              Notizbuch? Sie rufen an. Mailbox. Nächste Nummer. Besetzt. Die dritte Patientin freut sich, kann aber erst
+              ab elf.
+            </p>
+            <p class="rv">
+              Um acht kommt Ihr erster Patient. Das Handy wandert in die Schublade. Zwischen zwei Behandlungen hören Sie
+              die Rückrufe ab. Eine Patientin hätte gekonnt. Hätte. Inzwischen ist es 10:10 Uhr, und um diese Zeit kommt
+              niemand mehr.
+            </p>
+            <p class="rv">
+              Um 10:30 Uhr sitzen Sie in einem warmen, aufgeräumten Behandlungsraum. Die Liege ist frisch bezogen. Die
+              Uhr tickt. Niemand kommt.
+            </p>
+            <p class="rv s-pain__beat">Nicht einmal. Jede Woche. Manchmal zweimal.</p>
+            <p class="rv">
+              Und das Gemeine ist: Niemand sieht diese Stunden. Sie stehen auf keiner Rechnung und in keiner Statistik.
+              Sie fehlen einfach. Am Monatsende wundern Sie sich, warum der Kalender so voll aussah und das Konto so
+              leer.
+            </p>
+            <p class="rv s-punch">Bezahlt wird nur, wer behandelt wird.</p>
           </div>
-
-          <div class="grid grid-2">
-            <article class="card featured">
-              <div class="icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 9h18M8 2v4M16 2v4M7 14h4M13 14h4M7 18h4"/></svg>
-              </div>
-              <h3>Voller Kalender, kaum noch Leerzeiten</h3>
-              <p>Sagt ein Patient ab, bietet PraxisSlot die Zeit sofort Wartenden an, auch aufgeteilt in kürzere Termine. Aus einer Absage wird kein Leerlauf, die bezahlte Zeit bleibt bezahlt.</p>
-            </article>
-            <article class="card">
-              <div class="icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18M7 14h5"/></svg>
-              </div>
-              <h3>Behandeln statt telefonieren</h3>
-              <p>Ihre Patienten buchen, verschieben und sagen selbst ab, auch abends und am Wochenende, direkt auf Ihrer Website. Bestätigungen und Erinnerungen gehen automatisch raus.</p>
-            </article>
-            <article class="card">
-              <div class="icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
-              </div>
-              <h3>Ihre Praxis bleibt Ihre</h3>
-              <p>Ihre Patienten buchen bei Ihnen, nicht auf einer Plattform neben der Konkurrenz. Behalten Sie Ihre Praxissoftware: PraxisSlot übernimmt nur die Termine.</p>
-            </article>
-            <article class="card">
-              <div class="icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h10M4 18h7"/><path d="M17 15l2 2 3-4"/></svg>
-              </div>
-              <h3>Ihre Regeln, ohne Nacharbeit</h3>
-              <p>Terminarten, Behandler, Puffer, Räume, Fristen und Neupatienten: Es entstehen nur Termine, die wirklich passen. Pausen bleiben Pausen.</p>
-            </article>
-          </div>
+          <figure class="s-pain__photo rv">
+            <img src="bilder/empfang.jpg" srcset="bilder/empfang-760.jpg 760w, bilder/empfang.jpg 1440w" sizes="(max-width: 900px) 100vw, 520px" width="1440" height="960" loading="lazy" alt="Ein leerer Empfangstresen an einem grauen Morgen. Ein Telefon leuchtet, daneben ein aufgeschlagenes Terminbuch mit durchgestrichenen Einträgen." />
+          </figure>
         </div>
       </section>
 
-      <section id="fuer-wen" class="audience">
+      <!-- 3 · Signature: the gap taximeter (peak) -->
+      <section id="taxameter" class="s-meter" aria-labelledby="meter-title">
         <div class="wrap">
-          <div>
-            <span class="eyebrow">Für wen</span>
-            <h2>Gemacht für Privatpraxen</h2>
+          <div class="s-meter__intro">
+            <span class="eyebrow">Das Lücken-Taxameter</span>
+            <h2 id="meter-title">Was eine einzige Absage kostet. <em>Und was PraxisSlot daraus macht.</em></h2>
             <p>
-              PraxisSlot richtet sich an Praxen, die nicht mit gesetzlichen Krankenkassen abrechnen, von der
-              Einzelpraxis bis zur Praxis mit mehreren Behandlern, Räumen und Standorten.
+              Schauen Sie auf die rechte Seite. Sie zeigt denselben Dienstag zweimal: einmal so, wie er heute oft
+              läuft. Und einmal mit PraxisSlot.
             </p>
           </div>
-          <div>
-            <ul class="chips" aria-label="Zielgruppen">
-              <li>Heilpraktiker</li>
-              <li>Osteopathen</li>
-              <li>Chiropraktiker</li>
-              <li>Privatarztpraxen</li>
-              <li>Physio-Privatpraxen</li>
+
+          <div class="meter" data-meter data-state="with">
+            <div class="meter__tabs" role="group" aria-label="Ansicht wählen">
+              <button type="button" class="meter__tab" data-meter-tab="without" aria-pressed="false">Ohne PraxisSlot</button>
+              <button type="button" class="meter__tab" data-meter-tab="with" aria-pressed="true">Mit PraxisSlot</button>
+            </div>
+
+            <div class="meter__body">
+              <div class="meter__day" aria-hidden="true">
+                <div class="meter__head"><strong>Dienstag</strong><span>Behandlungsraum 1</span></div>
+                <div class="meter__track">
+                  <span class="meter__hour meter__hour--0">08:00</span>
+                  <span class="meter__hour meter__hour--1">09:00</span>
+                  <span class="meter__hour meter__hour--2">10:00</span>
+                  <span class="meter__hour meter__hour--3">11:00</span>
+                  <span class="meter__hour meter__hour--4">12:00</span>
+                  <div class="blk blk--a"><b>Folgetermin</b><small>60 Min.</small></div>
+                  <div class="blk blk--b"><b>Folgetermin</b><small>60 Min.</small></div>
+                  <div class="blk blk--gap"><b>Abgesagt</b><small>10:30 bis 12:00 · 90 Min.</small></div>
+                  <div class="blk blk--fill blk--fill1"><b>Folgebehandlung</b><small>60 Min. · vorgezogen von Donnerstag</small></div>
+                  <div class="blk blk--fill blk--fill2"><b>Erstgespräch</b><small>30 Min. · von der Warteliste</small></div>
+                  <div class="blk blk--c"><b>Kontrolle</b><small>45 Min.</small></div>
+                  <div class="meter__now"><span data-meter-clock>12:00</span></div>
+                </div>
+              </div>
+
+              <div class="meter__panel">
+                <p class="meter__label" data-meter-label>Honorar statt Leerlauf</p>
+                <p class="meter__sum"><output data-meter-sum>138 €</output></p>
+                <div class="meter__bar" aria-hidden="true"><span data-meter-bar></span></div>
+                <p class="meter__status" data-meter-status>
+                  Zwei Termine statt Leerlauf. Niemand in der Praxis hat dafür telefoniert.
+                </p>
+                <dl class="meter__facts">
+                  <div><dt>Frei geworden</dt><dd>90 Min.</dd></div>
+                  <div><dt>Honorar je Stunde</dt><dd>92 €</dd></div>
+                  <div><dt>Anrufe</dt><dd data-meter-calls>0</dd></div>
+                </dl>
+                <button type="button" class="meter__replay" data-meter-replay>Noch einmal abspielen</button>
+              </div>
+            </div>
+          </div>
+          <p class="s-small s-small--dark">
+            Rechenbeispiel mit einem angenommenen Honorar von 92 € je Stunde, keine Messung. Ob und wie schnell eine
+            Lücke wieder belegt wird, entscheiden am Ende Ihre Patienten.
+          </p>
+          <p class="s-meter__out">
+            Das ist der ganze Unterschied. Kein schönerer Kalender. Sondern eine Absage, die nicht mehr automatisch
+            Leerlauf bedeutet.
+          </p>
+        </div>
+      </section>
+
+      <!-- 4 · Calculator -->
+      <section id="rechner" class="s-calc" aria-labelledby="calc-title">
+        <div class="wrap s-calc__grid">
+          <div class="s-calc__intro">
+            <h2 id="calc-title" class="rv">Und jetzt mit <em>Ihren</em> Zahlen.</h2>
+            <p class="rv">
+              Ein Dienstag ist ein Dienstag. Spannend wird es übers Jahr. Schieben Sie die Regler auf Werte, die zu
+              Ihrer Praxis passen. Niemand sieht, was Sie hier eingeben: Die Rechnung passiert nur in Ihrem Browser.
+            </p>
+          </div>
+          <form class="calc" data-calc aria-describedby="calc-note">
+            <div class="calc__field">
+              <label for="calc-cancel">Kurzfristige Absagen pro Woche</label>
+              <output for="calc-cancel" data-calc-out="cancel">2</output>
+              <input id="calc-cancel" name="cancel" type="range" min="0.5" max="6" step="0.5" value="2" />
+            </div>
+            <div class="calc__field">
+              <label for="calc-length">Durchschnittliche Termindauer in Minuten</label>
+              <output for="calc-length" data-calc-out="duration">60</output>
+              <input id="calc-length" name="duration" type="range" min="30" max="120" step="15" value="60" />
+            </div>
+            <div class="calc__field">
+              <label for="calc-fee">Ihr Honorar je Stunde in Euro</label>
+              <output for="calc-fee" data-calc-out="fee">92</output>
+              <input id="calc-fee" name="fee" type="range" min="50" max="180" step="1" value="92" />
+            </div>
+            <div class="calc__field">
+              <label for="calc-weeks">Praxiswochen im Jahr</label>
+              <output for="calc-weeks" data-calc-out="weeks">44</output>
+              <input id="calc-weeks" name="weeks" type="range" min="30" max="48" step="1" value="44" />
+            </div>
+            <div class="calc__result" aria-live="polite">
+              <p class="calc__big"><span data-calc-hours>88</span> Stunden</p>
+              <p>stehen in Ihrer Praxis im Jahr leer. Das sind <strong data-calc-money>8.096 €</strong> Honorar, die nie auf einer Rechnung stehen.</p>
+              <p class="calc__break">
+                PraxisSlot kostet mit einem Behandler 590 € im Jahr (netto). Es hat sich bezahlt gemacht, sobald es
+                <strong data-calc-break>7</strong> dieser Absagen im Jahr wieder belegt.
+              </p>
+            </div>
+            <p class="s-small" id="calc-note">
+              Rechenbeispiel. Wie viele Lücken PraxisSlot bei Ihnen füllt, können wir nicht versprechen. Es hängt
+              davon ab, wie viele Patienten bei Ihnen auf einen Termin warten.
+            </p>
+          </form>
+        </div>
+      </section>
+
+      <!-- 5 · Enemy: the phone carousel -->
+      <section class="s-loop" aria-labelledby="loop-title">
+        <div class="wrap s-loop__grid">
+          <div class="s-prose">
+            <h2 id="loop-title" class="rv">Das Problem ist nicht die Absage. <em>Es ist das Telefon-Karussell.</em></h2>
+            <p class="rv">
+              Absagen gehören zum Praxisalltag. Menschen werden krank, Kinder auch, die Bahn fällt aus. Daran ändert
+              keine Software der Welt etwas, und das soll sie auch nicht.
+            </p>
+            <p class="rv">
+              Was Sie Zeit und Geld kostet, ist das, was danach passiert. Wir nennen es das Telefon-Karussell: Absage.
+              Liste suchen. Anrufen. Mailbox. Rückruf verpasst. Nächster Versuch. Zu spät.
+            </p>
+            <p class="rv">
+              Das Telefon-Karussell dreht sich immer zwischen zwei Behandlungen. Also genau dann, wenn Sie eigentlich
+              durchatmen, lüften oder etwas trinken wollten. Und es dreht sich auch, wenn es gut ausgeht: Selbst eine
+              gefüllte Lücke hat Sie dann eine halbe Stunde am Telefon gekostet.
+            </p>
+            <p class="rv s-punch s-punch--small">Wer das Karussell anhält, gewinnt zweimal: die Zeit im Kalender und die Ruhe dazwischen.</p>
+          </div>
+          <figure class="s-loop__fig rv" aria-label="Das Telefon-Karussell: Absage, Liste suchen, Anrufen, Mailbox, Rückruf verpasst">
+            <svg viewBox="0 0 400 400" class="loop" aria-hidden="true">
+              <circle cx="200" cy="200" r="150" class="loop__ring" />
+              <g class="loop__spin">
+                <circle cx="200" cy="200" r="150" class="loop__dash" />
+                <circle cx="200" cy="50" r="7" class="loop__runner" />
+              </g>
+              <g class="loop__stations">
+                <g transform="translate(200 50)"><circle r="30" /><text y="5">Absage</text></g>
+                <g transform="translate(343 154)"><circle r="30" /><text y="-2">Liste</text><text y="12">suchen</text></g>
+                <g transform="translate(288 321)"><circle r="30" /><text y="5">Anrufen</text></g>
+                <g transform="translate(112 321)"><circle r="30" /><text y="5">Mailbox</text></g>
+                <g transform="translate(57 154)"><circle r="30" /><text y="-2">Rückruf</text><text y="12">verpasst</text></g>
+              </g>
+              <text x="200" y="192" class="loop__center">zwischen zwei</text>
+              <text x="200" y="216" class="loop__center">Behandlungen</text>
+            </svg>
+          </figure>
+        </div>
+      </section>
+
+      <!-- 6 · Old advice -->
+      <section class="s-advice" aria-labelledby="advice-title">
+        <div class="wrap">
+          <div class="section-intro">
+            <h2 id="advice-title" class="rv">Drei Ratschläge, die Sie bestimmt schon gehört haben</h2>
+            <p class="rv">Alle drei sind gut gemeint. Und alle drei lassen die frei gewordene Zeit genau da, wo sie ist.</p>
+          </div>
+          <div class="s-advice__grid">
+            <article class="advice rv">
+              <p class="advice__tag">Alter Rat</p>
+              <h3>„Verlangen Sie eine Ausfallgebühr.“</h3>
+              <p><b>Das Versprechen:</b> Wer zahlen muss, sagt seltener ab.</p>
+              <p><b>Die Wirklichkeit:</b> Sie müssen das Geld einfordern, und zwar bei Menschen, die Sie gern weiter behandeln möchten. Wer wirklich krank ist, sagt trotzdem ab.</p>
+              <p class="advice__coda">Die Lücke bleibt. Nur das Gespräch an der Tür wird unangenehmer.</p>
+            </article>
+            <article class="advice rv">
+              <p class="advice__tag">Alter Rat</p>
+              <h3>„Stellen Sie jemanden für den Empfang ein.“</h3>
+              <p><b>Das Versprechen:</b> Endlich kümmert sich jemand um das Telefon.</p>
+              <p><b>Die Wirklichkeit:</b> Lohn jeden Monat, Urlaub, Krankheit, Einarbeitung. Und um 7:12 Uhr, wenn die Absage kommt, ist sowieso noch niemand da.</p>
+              <p class="advice__coda">Eine gute Empfangskraft ist Gold wert. Nur um Termine zu vergeben, ist sie meist zu teuer.</p>
+            </article>
+            <article class="advice rv">
+              <p class="advice__tag">Alter Rat</p>
+              <h3>„Gehen Sie auf ein großes Buchungsportal.“</h3>
+              <p><b>Das Versprechen:</b> Patienten finden und buchen Sie online.</p>
+              <p><b>Die Wirklichkeit:</b> Ihre Patienten buchen dort, wo auch andere Praxen ihr Profil haben. Und die Regeln macht die Plattform.</p>
+              <p class="advice__coda">Sie wollten einen Terminkalender. Bekommen haben Sie einen Marktplatz.</p>
+            </article>
+          </div>
+          <p class="s-advice__sum rv">
+            Alle drei kämpfen gegen die Absage. <em>Keiner kümmert sich um die Zeit, die danach frei ist.</em>
+          </p>
+        </div>
+      </section>
+
+      <!-- 7 · Dream: the same Tuesday -->
+      <section class="s-day" aria-labelledby="day-title">
+        <div class="wrap s-day__grid">
+          <div class="s-day__intro">
+            <span class="eyebrow">Derselbe Dienstag</span>
+            <h2 id="day-title" class="rv">Jetzt spielen wir den Morgen noch einmal durch. <em>Mit PraxisSlot.</em></h2>
+            <p class="rv">Gleiche Absage, gleiche Uhrzeit, gleicher Kaffee. Nur ein anderer Ablauf.</p>
+          </div>
+          <ol class="timeline" data-timeline>
+            <li class="timeline__item rv">
+              <time>07:12</time>
+              <div>
+                <h3>Die Absage kommt. Nicht bei Ihnen.</h3>
+                <p>Die Patientin sagt über den Link in ihrer Terminbestätigung ab. Kein Anruf, keine Nachricht auf Ihrem Handy, die Sie beim Frühstück lesen müssten.</p>
+              </div>
+            </li>
+            <li class="timeline__item rv">
+              <time>07:12</time>
+              <div>
+                <h3>In derselben Minute steht ein Plan.</h3>
+                <p>PraxisSlot sieht: Eine Patientin auf der Warteliste wartet auf ein Erstgespräch. Ein Patient, der erst Donnerstag dran wäre, würde gern früher kommen. Zusammen füllen beide die 90 Minuten. Nach Ihren Regeln, mit Puffer und Pause.</p>
+              </div>
+            </li>
+            <li class="timeline__item rv">
+              <time>07:13</time>
+              <div>
+                <h3>Ein Klick. Oder gar keiner.</h3>
+                <p>Sie geben den Plan frei, und die Angebote gehen per E-Mail oder SMS hinaus. Wenn Sie den Modus „automatisch“ eingeschaltet haben, passiert das sogar ohne Sie.</p>
+              </div>
+            </li>
+            <li class="timeline__item rv">
+              <time>07:31</time>
+              <div>
+                <h3>Die erste Zusage.</h3>
+                <p>Der Termin ist gebucht und steht in Ihrem Kalender. Die Patientin bekommt ihre Bestätigung. Sie trinken Ihren Kaffee aus.</p>
+              </div>
+            </li>
+            <li class="timeline__item timeline__item--end rv">
+              <time>10:30</time>
+              <div>
+                <h3>Ihr Behandlungsraum ist nicht leer.</h3>
+                <p>Niemand hat telefoniert. Niemand hat eine Liste gesucht. Und der Patient vom Donnerstag freut sich, dass er zwei Tage früher drankommt.</p>
+              </div>
+            </li>
+          </ol>
+          <p class="s-small s-day__note">Beispielhafter Ablauf. Ob und wann jemand zusagt, entscheiden die Patienten.</p>
+        </div>
+      </section>
+
+      <!-- 7b · Three ways a gap closes (named method) -->
+      <section class="s-ways" aria-labelledby="ways-title">
+        <div class="wrap">
+          <div class="section-intro">
+            <h2 id="ways-title" class="rv">Drei Wege, wie der Lückenfüller <em>eine Lücke schließt</em></h2>
+            <p class="rv">
+              Eine gute Empfangskraft hat nicht nur eine Liste. Sie hat drei Ideen gleichzeitig im Kopf. Genau so
+              arbeitet der Lückenfüller, nur schneller und ohne Telefon.
+            </p>
+          </div>
+          <div class="ways">
+            <article class="way rv">
+              <div class="way__fig" aria-hidden="true">
+                <div class="way__row"><span class="w-blk">Termin</span><span class="w-gap w-gap--fill1">frei</span><span class="w-blk">Termin</span></div>
+                <div class="w-chip w-chip--wait">Wartende</div>
+              </div>
+              <p class="way__num">Weg 1</p>
+              <h3>Die Warteliste</h3>
+              <p>
+                Wer keinen Termin bekommen hat, steht bei Ihnen auf der Warteliste, mit Terminart und den Zeiten, die
+                ihm passen. Wird etwas frei, fragt der Lückenfüller zuerst die, für die es wirklich passt. Keiner
+                bekommt ein Angebot für einen Dienstag, an dem er sowieso nicht kann.
+              </p>
+            </article>
+            <article class="way rv">
+              <div class="way__fig" aria-hidden="true">
+                <div class="way__cols">
+                  <div class="way__col"><small>Di</small><span class="w-gap">frei</span></div>
+                  <div class="way__col"><small>Do</small><span class="w-blk w-blk--move">Termin</span></div>
+                </div>
+              </div>
+              <p class="way__num">Weg 2</p>
+              <h3>Das Vorziehen</h3>
+              <p>
+                Viele Patienten haben längst einen Termin, nur leider erst in drei Tagen. Der Lückenfüller fragt, ob
+                jemand lieber früher kommen möchte. Rückt er vor, wird sein alter Termin frei, und der lässt sich
+                wiederum neu vergeben. So füllen sich manchmal zwei Lücken mit einer Absage.
+              </p>
+            </article>
+            <article class="way rv">
+              <div class="way__fig" aria-hidden="true">
+                <div class="way__row way__row--split"><span class="w-gap w-gap--whole">90 Min. frei</span><span class="w-part w-part--a">60</span><span class="w-part w-part--b">30</span></div>
+              </div>
+              <p class="way__num">Weg 3</p>
+              <h3>Das Aufteilen</h3>
+              <p>
+                Niemand braucht genau 90 Minuten an einem Dienstagvormittag? Dann teilt der Lückenfüller die Zeit:
+                eine Folgebehandlung und ein Erstgespräch, oder zwei kurze Kontrollen. Immer mit den Puffern und Pausen,
+                die Sie festgelegt haben.
+              </p>
+            </article>
+          </div>
+          <p class="s-ways__rules rv">
+            Bei allen drei Wegen gelten Ihre Regeln: welche Terminart zu welchem Behandler gehört, welcher Raum frei
+            sein muss, ob Neupatienten in diese Zeit dürfen. PraxisSlot schlägt nur vor, was Sie selbst auch vergeben
+            würden.
+          </p>
+        </div>
+      </section>
+
+      <!-- 8 · How it works with real screens -->
+      <section id="so-gehts" class="s-how" aria-labelledby="how-title">
+        <div class="wrap">
+          <div class="section-intro">
+            <span class="eyebrow">So funktioniert’s</span>
+            <h2 id="how-title" class="rv">Der Lückenfüller. <em>Echte Ansichten aus PraxisSlot.</em></h2>
+            <p class="rv">
+              Keine Animation, kein Versprechen: So sieht es in der Software aus. Die Namen sind erfunden, alles andere
+              ist echt.
+            </p>
+          </div>
+
+          <div class="how">
+            <article class="how__step rv">
+              <div class="how__text">
+                <p class="how__num">Schritt 1</p>
+                <h3>Die Absage. Und in derselben Minute ein Plan.</h3>
+                <p>
+                  PraxisSlot meldet die Lücke sofort und sucht, wer passt: Patienten auf der Warteliste und Patienten, die
+                  gern früher kämen. Niemand braucht genau 105 Minuten? Dann teilt der Lückenfüller die Zeit in kürzere
+                  Termine auf.
+                </p>
+              </div>
+              <div class="how__shots">
+                <figure class="shot"><img src="einblick/luecke-kopf.jpg" width="860" height="394" loading="lazy" alt="Lücke am Dienstag von 14:00 bis 15:45 Uhr, frei geworden durch eine Absage." /></figure>
+                <figure class="shot shot--offset"><img src="einblick/luecke-plan.jpg" width="860" height="362" loading="lazy" alt="Plan der Lücke: 14:00 Erstgespräch von der Warteliste, 15:00 eine Folgebehandlung, vorgezogen von Donnerstag." /><figcaption>Ansicht aus PraxisSlot, mit Beispieldaten</figcaption></figure>
+              </div>
+            </article>
+
+            <article class="how__step how__step--flip rv">
+              <div class="how__text">
+                <p class="how__num">Schritt 2</p>
+                <h3>Sie geben frei. PraxisSlot fragt nach.</h3>
+                <p>
+                  Von Haus aus entscheiden Sie. Ein Klick, und die Angebote gehen per E-Mail oder SMS hinaus. Sagt
+                  jemand zu, ist der Termin gebucht und steht im Kalender. Sie sehen jederzeit, welches Angebot
+                  angenommen ist und welches noch läuft.
+                </p>
+              </div>
+              <div class="how__shots">
+                <figure class="shot shot--button"><img src="einblick/luecke-freigeben.png" width="548" height="96" loading="lazy" alt="Button „Plan freigeben und Angebote senden“." /></figure>
+                <figure class="shot"><img src="einblick/luecke-angebote.jpg" width="860" height="472" loading="lazy" alt="Angebote der Lücke: 14:00 angenommen, 15:00 Angebot läuft noch." /><figcaption>Ansicht aus PraxisSlot, mit Beispieldaten</figcaption></figure>
+              </div>
+            </article>
+
+            <article class="how__step rv">
+              <div class="how__text">
+                <p class="how__num">Schritt 3</p>
+                <h3>Oder: Sie behandeln einfach weiter.</h3>
+                <p>
+                  Wer möchte, schaltet den Modus „automatisch“ ein. Dann bietet PraxisSlot die frei gewordene Zeit ohne
+                  Freigabe an, in derselben Minute, in der die Absage kommt. Später sehen Sie im Verlauf, was passiert
+                  ist.
+                </p>
+              </div>
+              <div class="how__shots">
+                <figure class="shot"><img src="einblick/luecke-auto-kopf.jpg" width="860" height="422" loading="lazy" alt="Lücke im Modus „automatisch“: Angebote gehen ohne Freigabe hinaus." /></figure>
+                <figure class="shot shot--offset"><img src="einblick/luecke-auto-verlauf.jpg" width="860" height="586" loading="lazy" alt="Verlauf: Lücke entstanden, 2 Angebote verschickt, Angebot angenommen und Termin gebucht." /><figcaption>Ansicht aus PraxisSlot, mit Beispieldaten</figcaption></figure>
+              </div>
+            </article>
+          </div>
+          <p class="s-how__more rv"><a href="einblick.html">Alle Ansichten mit Erklärungen ansehen</a></p>
+        </div>
+      </section>
+
+      <!-- 9 · Pillars -->
+      <section class="s-pillar s-pillar--evening" aria-labelledby="evening-title">
+        <div class="wrap s-pillar__grid">
+          <figure class="s-pillar__photo rv">
+            <img src="bilder/feierabend.jpg" srcset="bilder/feierabend-760.jpg 760w, bilder/feierabend.jpg 1440w" sizes="(max-width: 900px) 100vw, 560px" width="1440" height="960" loading="lazy" alt="Ein gemütliches Wohnzimmer am Abend: Tee auf einem Beistelltisch, daneben ein umgedrehtes Handy." />
+            <div class="s-pillar__badge" aria-hidden="true"><span>21:47</span> Neuer Termin, online gebucht</div>
+          </figure>
+          <div class="s-prose">
+            <h2 id="evening-title" class="rv">Behandeln statt telefonieren. <em>Feierabend statt Rückrufliste.</em></h2>
+            <p class="rv">
+              21:47 Uhr. Sie sitzen auf dem Sofa, der Tee ist noch warm, das Handy liegt umgedreht auf dem Tisch.
+              Irgendwo bucht gerade jemand einen Termin bei Ihnen. Sie erfahren es morgen früh, wenn Sie in Ihren
+              Kalender schauen.
+            </p>
+            <ul class="s-list rv">
+              <li>Ihre Patienten buchen, verschieben und sagen selbst ab, rund um die Uhr, ohne Konto und ohne Anruf.</li>
+              <li>Bestätigungen und Erinnerungen gehen von selbst hinaus, per E-Mail und SMS. 50 SMS je Behandler und Monat sind enthalten.</li>
+              <li>Jede Erinnerung enthält einen Link zum Absagen. So kommen Absagen früher, und früh heißt: Der Lückenfüller hat Zeit.</li>
+              <li>Angeboten werden nur Zeiten, die zu Ihren Regeln passen: Terminarten, Behandler, Räume, Puffer, Pausen, Neupatienten.</li>
             </ul>
-            <p class="note">
-              Keine Patientenakte, keine Abrechnung, kein Marktplatz: PraxisSlot macht nur die Terminvergabe, die
-              aber richtig.
-            </p>
           </div>
         </div>
       </section>
 
-      <section id="datenschutz" class="dark">
+      <section class="s-pillar s-pillar--own" aria-labelledby="own-title">
+        <div class="wrap s-pillar__grid s-pillar__grid--flip">
+          <div class="s-prose">
+            <h2 id="own-title" class="rv">Ihre Praxis. <em>Nicht unsere Plattform.</em></h2>
+            <p class="rv">
+              Ihre Patienten buchen auf Ihrer eigenen Website oder auf Ihrer eigenen Buchungsseite. Daneben steht keine
+              andere Praxis, kein Bewertungsportal und kein „Das könnte Sie auch interessieren“.
+            </p>
+            <p class="rv">
+              Und Ihre Praxissoftware für Akte und Abrechnung behalten Sie. PraxisSlot macht nur die Termine. Die aber
+              richtig.
+            </p>
+          </div>
+          <div class="s-phones rv" aria-label="Buchungsfenster auf dem Handy, Ansicht mit Beispieldaten">
+            <figure class="phone"><img src="einblick/widget-terminart.jpg" width="560" height="1120" loading="lazy" alt="Buchungsfenster der Praxis Sonnenweg auf dem Handy: Auswahl der Terminart." /></figure>
+            <figure class="phone phone--up"><img src="einblick/widget-zeiten.jpg" width="560" height="1120" loading="lazy" alt="Buchungsfenster: „Wann passt es Ihnen?“ mit dem nächsten freien Termin und weiteren Zeiten." /></figure>
+            <p class="s-caption">Buchungsfenster aus PraxisSlot, mit Beispieldaten</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="datenschutz" class="s-trust" aria-labelledby="trust-title">
+        <div class="wrap">
+          <div class="s-trust__head">
+            <h2 id="trust-title" class="rv">Datenschutz, den Sie <em>Ihren Patienten erklären</em> können.</h2>
+            <p class="rv">Termindaten sind Gesundheitsdaten. Deshalb gelten für PraxisSlot von Anfang an klare Grundsätze.</p>
+          </div>
+          <div class="s-trust__grid">
+            <article class="trust rv">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/></svg>
+              <h3>Patientendaten in Deutschland</h3>
+              <p>Server in Deutschland. Kein Dienstleister mit US-Mutterkonzern im Weg der Patientendaten.</p>
+            </article>
+            <article class="trust rv">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path d="M3 3l18 18"/></svg>
+              <h3>Keine Tracker beim Buchen</h3>
+              <p>Keine Analyse-Skripte und keine fremden Ressourcen im Buchungsfenster und in der Software.</p>
+            </article>
+            <article class="trust rv">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+              <h3>Ihre Daten bleiben Ihre Daten</h3>
+              <p>Wir arbeiten nur in Ihrem Auftrag: keine Werbung, kein KI-Training, keine Statistik über Praxen hinweg. Export jederzeit kostenlos.</p>
+            </article>
+            <article class="trust trust--sms rv">
+              <h3>Die Erinnerung, die nichts verrät</h3>
+              <div class="sms" aria-label="Beispiel einer Erinnerung per SMS">
+                <p class="sms__from">SMS</p>
+                <p class="sms__bubble">Praxis Sonnenweg: Erinnerung an Ihren Termin Mi 11.11.2026, 08:30 Uhr. <u>Link</u></p>
+              </div>
+              <p>Nur Datum, Uhrzeit und Ihre Praxis. Nie die Terminart, nie die Fachrichtung. Wer das Handy Ihres Patienten sieht, erfährt nichts.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 10 · Objections as inner sentences -->
+      <section class="s-said" aria-labelledby="said-title">
         <div class="wrap">
           <div class="section-intro">
-            <span class="eyebrow">Datenschutz in der Software</span>
-            <h2>Datenschutz, den Sie Ihren Patienten erklären können</h2>
-            <p>
-              Termindaten sind Gesundheitsdaten. Für die Software PraxisSlot gelten deshalb von Anfang an klare
-              Grundsätze.
-            </p>
+            <h2 id="said-title" class="rv">Sechs Sätze, die wir oft hören. <em>Und was wir darauf antworten.</em></h2>
           </div>
-          <div class="grid grid-2">
-            <article class="card">
-              <div class="icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/></svg>
-              </div>
-              <h3>Patientendaten in Deutschland</h3>
-              <p>Patientendaten liegen auf Servern in Deutschland. Kein Dienstleister mit US-Mutterkonzern im Weg der Patientendaten.</p>
+          <div class="said">
+            <article class="said__item rv">
+              <p class="said__quote">„Meine Patienten wollen lieber anrufen.“</p>
+              <p>Manche ja. Die dürfen das weiter. Aber jeder, der online bucht oder über den Link absagt, ist ein Anruf weniger zwischen zwei Behandlungen. Und an einer KI-Telefonie, die Anrufe annimmt, arbeiten wir bereits.</p>
             </article>
-            <article class="card">
-              <div class="icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path d="M3 3l18 18"/></svg>
-              </div>
-              <h3>Keine Tracker im Buchungsfenster</h3>
-              <p>Ihre Patienten buchen, ohne verfolgt zu werden: keine Analyse-Skripte und keine fremden Ressourcen in Buchungsfenster und Software.</p>
+            <article class="said__item rv">
+              <p class="said__quote">„Ich habe gar keine richtige Warteliste.“</p>
+              <p>Die meisten Praxen haben eine. Sie steht nur auf Zetteln, im Kopf oder im Postfach. In PraxisSlot führen Sie sie an einer Stelle, und der Lückenfüller greift direkt darauf zu. Dazu kommen alle, die schon gebucht haben und gern früher kämen.</p>
             </article>
-            <article class="card">
-              <div class="icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-              </div>
-              <h3>Diskrete Nachrichten</h3>
-              <p>Keine Terminart und keine Fachrichtung in SMS und E-Mails. Wer das Handy Ihres Patienten sieht, erfährt nichts.</p>
+            <article class="said__item rv">
+              <p class="said__quote">„Das ist mir zu technisch.“</p>
+              <p>Wenn Sie einen Kalender auf dem Handy bedienen können, können Sie PraxisSlot bedienen. Sie probieren es 14 Tage aus, bevor Sie sich entscheiden. Und wenn etwas hakt, antworten wir per E-Mail.</p>
             </article>
-            <article class="card">
-              <div class="icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
-              </div>
-              <h3>Ihre Daten bleiben Ihre Daten</h3>
-              <p>Wir verarbeiten Praxisdaten nur in Ihrem Auftrag: keine Werbung, kein KI-Training, keine Statistik über Praxen hinweg. Datenexport jederzeit kostenlos.</p>
+            <article class="said__item rv">
+              <p class="said__quote">„Lohnt sich das bei meiner kleinen Praxis?“</p>
+              <p>Mit einem Behandler kostet PraxisSlot 59 € im Monat. Bei einem Honorar von 92 € je Stunde ist das ein einziger Termin von knapp 40 Minuten. Rechnen Sie oben mit Ihren eigenen Zahlen nach.</p>
+            </article>
+            <article class="said__item rv">
+              <p class="said__quote">„Ich habe doch schon eine Online-Buchung.“</p>
+              <p>Dann buchen Ihre Patienten schon selbst, sehr gut. Die Frage ist, was nach einer Absage passiert. Steht der Termin dann einfach wieder frei im Kalender und wartet, dass ihn jemand zufällig findet? Oder bietet ihn jemand aktiv den Patienten an, die genau darauf warten? Das Zweite ist der Lückenfüller.</p>
+            </article>
+            <article class="said__item rv">
+              <p class="said__quote">„Dann sagen die Leute ja ständig kurzfristig ab.“</p>
+              <p>Sie legen fest, bis wann online abgesagt und verschoben werden darf. Danach geht Verschieben nur noch über Sie, und eine späte Absage ist im Kalender als solche markiert. Und ehrlich: Eine Absage über den Link ist Ihnen lieber als ein Patient, der einfach nicht erscheint. Nur eine Absage lässt sich noch neu vergeben.</p>
             </article>
           </div>
         </div>
       </section>
 
+      <!-- 11 · Fit / not fit -->
+      <section id="fuer-wen" class="s-fit" aria-labelledby="fit-title">
+        <div class="wrap">
+          <h2 id="fit-title" class="rv">Für wen PraxisSlot gemacht ist. <em>Und für wen nicht.</em></h2>
+          <div class="s-fit__grid">
+            <div class="fit fit--yes rv">
+              <h3>Richtig für Sie, wenn …</h3>
+              <ul>
+                <li>Sie Heilpraktiker, Osteopath, Chiropraktiker, Privatarzt oder Physiotherapeut mit Privatpraxis sind.</li>
+                <li>Sie allein arbeiten oder mit mehreren Behandlern, Räumen und Standorten.</li>
+                <li>Absagen bei Ihnen regelmäßig Lücken reißen, und Ihnen das Hinterhertelefonieren reicht.</li>
+                <li>Ihre Patienten auch abends und am Wochenende buchen können sollen.</li>
+              </ul>
+            </div>
+            <div class="fit fit--no rv">
+              <h3>Nichts für Sie, wenn …</h3>
+              <ul>
+                <li>Sie mit gesetzlichen Krankenkassen abrechnen. PraxisSlot ist für Privatpraxen gebaut.</li>
+                <li>Sie eine Patientenakte oder Abrechnung suchen. Beides machen wir bewusst nicht.</li>
+                <li>Sie über eine Plattform neue Patienten gewinnen wollen. Wir sind kein Marktplatz.</li>
+                <li>Sie sich Auswertungen wünschen, wie Ihre Praxis im Vergleich zu anderen dasteht. Dafür müssten wir Daten aller Praxen auswerten. Das tun wir nicht, auch nicht anonym, auch wenn es sich verkaufen ließe.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 12 · Honesty -->
+      <section class="s-honest" aria-labelledby="honest-title">
+        <div class="wrap s-honest__box rv">
+          <h2 id="honest-title">Was Sie hier nicht finden.</h2>
+          <p>
+            Keine Kundenstimmen. PraxisSlot startet gerade, und wir erfinden keine. Keine Zahlen, die wir nicht gemessen
+            haben. Und kein Versprechen, dass jede Lücke gefüllt wird. Das hängt davon ab, wer bei Ihnen wartet.
+          </p>
+          <p class="s-honest__strong">
+            Was wir Ihnen stattdessen anbieten: Sie sehen alles selbst. 14 Tage lang, kostenlos, ohne Zahlungsdaten. Der
+            Test endet von allein.
+          </p>
+        </div>
+      </section>
+
+      <!-- 13 · Pricing (unchanged logic, preise.js) -->
       <section id="preise" class="pricing">
         <div class="wrap">
           <div class="section-intro">
@@ -240,7 +700,7 @@
             </article>
             <article class="card price-card">
               <h3>KI-Telefonie</h3>
-              <p class="price-sub">Baustein zu PraxisSlot</p>
+              <p class="price-sub">Baustein zu PraxisSlot, bald verfügbar</p>
               <p class="price"><strong>Preis folgt</strong></p>
               <ul class="price-list">
                 <li>nimmt Anrufe an, wenn am Empfang niemand frei ist</li>
@@ -279,12 +739,86 @@
         </div>
       </section>
 
+      <!-- 14 · FAQ -->
+      <section id="fragen" class="s-faq" aria-labelledby="faq-title">
+        <div class="wrap s-faq__grid">
+          <div>
+            <h2 id="faq-title" class="rv">Häufige Fragen</h2>
+            <p class="rv">Ihre Frage ist nicht dabei? Tragen Sie sich auf die Warteliste ein und antworten Sie einfach auf unsere erste E-Mail.</p>
+          </div>
+          <div class="faq">
+            <details>
+              <summary>Muss ich meine Praxissoftware wechseln?</summary>
+              <p>Nein. PraxisSlot macht nur die Terminvergabe. Akte, Dokumentation und Abrechnung bleiben, wo sie sind.</p>
+            </details>
+            <details>
+              <summary>Was passiert, wenn niemand die Lücke haben möchte?</summary>
+              <p>Dann bleibt die Zeit frei und ist wie jede andere freie Zeit online buchbar. Sie verlieren also nichts gegenüber heute, Sie haben nur nicht telefoniert.</p>
+            </details>
+            <details>
+              <summary>Brauchen meine Patienten ein Konto oder eine App?</summary>
+              <p>Nein. Ihre Patienten buchen ohne Konto und ohne App, im Browser auf Ihrer Website oder Ihrer Buchungsseite.</p>
+            </details>
+            <details>
+              <summary>Entscheidet PraxisSlot, wer dringender einen Termin braucht?</summary>
+              <p>Nein. PraxisSlot bewertet keine Beschwerden und keine Dringlichkeit. Es richtet sich nur nach Ihren Regeln, nach Terminart, Dauer und Verfügbarkeit. Die fachliche Entscheidung bleibt bei Ihnen.</p>
+            </details>
+            <details>
+              <summary>Wo liegen die Daten meiner Patienten?</summary>
+              <p>Auf Servern in Deutschland. Kein Dienstleister mit US-Mutterkonzern sitzt im Weg der Patientendaten, und in Erinnerungen stehen weder Terminart noch Fachrichtung.</p>
+            </details>
+            <details>
+              <summary>Kann ich PraxisSlot mit mehreren Behandlern nutzen?</summary>
+              <p>Ja. Jeder weitere Behandler kostet 20 € im Monat. Bei 149 € im Monat ist Schluss, egal wie viele Behandler Sie haben.</p>
+            </details>
+            <details>
+              <summary>Wie komme ich wieder raus?</summary>
+              <p>Der Test endet nach 14 Tagen von selbst. Ein Abo kündigen Sie monatlich zum Ende des Abrechnungsmonats, ein Jahresabo zum Ende des Abojahres. Ihre Daten exportieren Sie jederzeit kostenlos.</p>
+            </details>
+            <details>
+              <summary>Gibt es eine Telefon-KI?</summary>
+              <p>Wir arbeiten daran. Sie soll Anrufe annehmen, wenn am Empfang niemand frei ist. Den Preis nennen wir, sobald sie fertig ist. Wer auf der Warteliste steht, erfährt es zuerst.</p>
+            </details>
+            <details>
+              <summary>Wann startet PraxisSlot?</summary>
+              <p>In Kürze. Tragen Sie sich auf die Warteliste ein, dann hören Sie als Erstes von uns, sobald Sie PraxisSlot 14 Tage kostenlos testen können.</p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- 15 · Close: two timelines -->
+      <section class="s-close" aria-labelledby="close-title">
+        <div class="wrap">
+          <h2 id="close-title" class="rv">Stellen Sie sich vor, es ist <em>ein Jahr später.</em></h2>
+          <div class="s-close__grid">
+            <div class="future future--same rv">
+              <p class="future__tag">Wenn alles bleibt, wie es ist</p>
+              <p>
+                Es ist wieder ein Dienstag, 7:12 Uhr. Das Handy brummt. Sie kennen das Gefühl inzwischen auswendig. Die
+                Liste ist länger geworden, der Zettel weicher. Zwischen zwei Behandlungen sprechen Sie auf eine Mailbox.
+                Um 10:30 Uhr ist der Raum leer. Wie in so vielen Wochen davor.
+              </p>
+            </div>
+            <div class="future future--new rv">
+              <p class="future__tag">Wenn Sie heute einen Haken setzen</p>
+              <p>
+                Es ist wieder ein Dienstag, 7:12 Uhr. Eine Patientin sagt ab. Sie merken es erst, als Sie in den Kalender
+                schauen, und da steht schon jemand anderes drin. Sie trinken Ihren Kaffee aus. Um 10:30 Uhr öffnen Sie die
+                Tür, und es wartet jemand.
+              </p>
+            </div>
+          </div>
+          <p class="s-close__line rv">Den ersten Schritt machen Sie hier unten. Er kostet nichts und verpflichtet zu nichts.</p>
+        </div>
+      </section>
+
       <section id="warteliste" class="waitlist">
         <div class="wrap">
           <div class="waitlist-box">
             <div class="waitlist-intro">
               <span class="eyebrow">Warteliste</span>
-              <h2>Seien Sie dabei, wenn PraxisSlot startet</h2>
+              <h2>Ja, ich will wissen, wann PraxisSlot startet</h2>
               <p>
                 PraxisSlot ist bald so weit. Tragen Sie sich ein, dann hören Sie als Erstes von uns, sobald Sie
                 PraxisSlot 14 Tage kostenlos testen können.
@@ -375,6 +909,15 @@
               </p>
             </form>
           </div>
+        </div>
+      </section>
+
+      <!-- 16 · PS -->
+      <section class="s-ps" aria-label="Nachtrag">
+        <div class="wrap s-ps__inner">
+          <p><b>PS:</b> Falls Sie bis hierher gescrollt haben, ohne zu lesen: PraxisSlot vergibt die Termine Ihrer Privatpraxis online und bietet abgesagte Zeit sofort Wartenden und früheren Wunschterminen an. Ohne Telefon, nach Ihren Regeln, mit Servern in Deutschland. Ab 59 € im Monat.</p>
+          <p><b>PS 2:</b> Zum Start testen Sie 14 Tage kostenlos und ohne Zahlungsdaten. Der Test endet von allein.</p>
+          <p><b>PS 3:</b> Sie haben Ihren Beruf gewählt, um Menschen zu behandeln. Nicht, um Mailboxen abzuhören.</p>
         </div>
       </section>
     </main>

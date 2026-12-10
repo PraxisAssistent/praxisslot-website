@@ -157,9 +157,9 @@
     ]);
 
     var links = el('p', { class: 'consent-links' }, [
-      el('a', { href: 'datenschutz.html', text: 'Datenschutzerklärung' }),
+      el('a', { href: '/datenschutz.html', text: 'Datenschutzerklärung' }),
       ' · ',
-      el('a', { href: 'impressum.html', text: 'Impressum' })
+      el('a', { href: '/impressum.html', text: 'Impressum' })
     ]);
 
     var reject = el('button', { type: 'button', class: 'btn consent-btn', text: 'Ablehnen' });
