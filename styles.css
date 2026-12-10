@@ -543,6 +543,50 @@ section {
   color: var(--muted);
 }
 
+/* Pricing */
+.pricing {
+  background: var(--surface);
+  border-top: 1px solid var(--line);
+}
+.price-card h3 {
+  margin-top: 0;
+}
+.price-card .price {
+  color: var(--ink);
+  font-size: 1.1rem;
+  margin: 0.25rem 0 0;
+}
+.price-card .price strong {
+  font-size: 2.4rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.price-card .price-sub {
+  margin: 0.25rem 0 1rem;
+}
+.price-card.featured-price {
+  background: var(--lime-soft);
+  border-color: var(--lime-border);
+}
+.price-card.featured-price p {
+  color: var(--lime-text);
+}
+.price-list {
+  margin: 0;
+  padding-left: 1.2rem;
+  color: var(--muted);
+  display: grid;
+  gap: 0.4rem;
+}
+.price-details {
+  margin-top: 2.5rem;
+  gap: 2.5rem;
+}
+.price-terms {
+  color: var(--muted);
+  margin-top: 1rem;
+}
+
 /* Legal pages */
 .legal {
   padding: 3.5rem 0 4rem;
@@ -1043,4 +1087,25 @@ section {
   .message-pair {
     grid-template-columns: 1fr;
   }
+}
+
+/* Tables on legal pages (terms) */
+.table-wrap {
+  overflow-x: auto;
+  margin: 1rem 0;
+}
+.legal table {
+  border-collapse: collapse;
+  width: 100%;
+  background: var(--surface);
+}
+.legal th,
+.legal td {
+  border: 1px solid var(--line);
+  padding: 0.55rem 0.8rem;
+  text-align: left;
+  vertical-align: top;
+}
+.legal thead th {
+  background: var(--surface-subtle);
 }
