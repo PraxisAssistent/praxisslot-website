@@ -12,6 +12,7 @@
     <link rel="stylesheet" href="styles.css" />
     <script src="consent.js" defer></script>
     <script src="warteliste.js" defer></script>
+    <script src="preise.js" defer></script>
   </head>
   <body>
     <a class="skip" href="#inhalt">Zum Inhalt springen</a>
@@ -202,25 +203,49 @@
               PraxisSlot zum Start 14 Tage kostenlos, ganz ohne Zahlungsdaten.
             </p>
           </div>
-          <div class="grid grid-2 price-grid">
-            <article class="card price-card">
-              <h3>Monatlich</h3>
-              <p class="price"><strong>59 €</strong> im Monat</p>
-              <p class="price-sub">mit 1 Behandler</p>
-              <ul class="price-list">
-                <li>je weiterem Behandler 20 € im Monat</li>
-                <li>höchstens 149 € im Monat, egal wie viele Behandler</li>
-                <li>monatlich kündbar zum Ende des laufenden Abrechnungsmonats</li>
-              </ul>
-            </article>
+          <div class="grid grid-2 price-grid" data-pricing>
             <article class="card price-card featured-price">
-              <h3>Jährlich</h3>
-              <p class="price"><strong>590 €</strong> im Jahr</p>
-              <p class="price-sub">mit 1 Behandler, Sie sparen zwei Monatsraten</p>
+              <h3>PraxisSlot</h3>
+              <div class="price-toggle" role="group" aria-label="Zahlweise">
+                <button type="button" class="price-toggle__option" data-interval="monatlich" aria-pressed="true">
+                  Monatlich
+                </button>
+                <button type="button" class="price-toggle__option" data-interval="jaehrlich" aria-pressed="false">
+                  Jährlich
+                </button>
+              </div>
+              <div data-price="monatlich">
+                <p class="price"><strong>59 €</strong> im Monat</p>
+                <p class="price-sub">mit 1 Behandler</p>
+                <ul class="price-list">
+                  <li>je weiterem Behandler 20 € im Monat</li>
+                  <li>höchstens 149 € im Monat, egal wie viele Behandler</li>
+                  <li>monatlich kündbar zum Ende des laufenden Abrechnungsmonats</li>
+                </ul>
+              </div>
+              <div data-price="jaehrlich" hidden>
+                <p class="price"><strong>590 €</strong> im Jahr</p>
+                <p class="price-sub">mit 1 Behandler, Sie sparen zwei Monatsraten</p>
+                <ul class="price-list">
+                  <li>je weiterem Behandler 200 € im Jahr</li>
+                  <li>höchstens 1.490 € im Jahr</li>
+                  <li>kündbar zum Ende des Abojahres</li>
+                </ul>
+              </div>
+              <div class="price-actions">
+                <a class="btn btn-ghost" href="#warteliste" data-order-link="test">14 Tage kostenlos testen</a>
+                <a class="btn btn-primary" href="#warteliste" data-order-link="order">Bestellen</a>
+              </div>
+              <p class="price-note" data-prelaunch>PraxisSlot startet in Kürze. Bis dahin führen beide Buttons zur Warteliste.</p>
+            </article>
+            <article class="card price-card">
+              <h3>KI-Telefonie</h3>
+              <p class="price-sub">Baustein zu PraxisSlot</p>
+              <p class="price"><strong>Preis folgt</strong></p>
               <ul class="price-list">
-                <li>je weiterem Behandler 200 € im Jahr</li>
-                <li>höchstens 1.490 € im Jahr</li>
-                <li>kündbar zum Ende des Abojahres</li>
+                <li>nimmt Anrufe an, wenn am Empfang niemand frei ist</li>
+                <li>bucht, verschiebt und sagt Termine ab, nach Ihren Regeln</li>
+                <li>jederzeit hinzubuchbar, läuft im Rhythmus Ihres Abos mit</li>
               </ul>
             </article>
           </div>
@@ -246,8 +271,8 @@
                 <li>Zahlung per SEPA-Lastschrift, Kreditkarte oder PayPal über unseren Zahlungsdienstleister Mollie.</li>
               </ul>
               <p class="price-terms">
-                Es gelten unsere <a href="nutzungsbedingungen.html">Nutzungsbedingungen</a>. PraxisSlot startet in Kürze;
-                bis dahin können Sie sich auf die Warteliste setzen.
+                Es gelten unsere <a href="nutzungsbedingungen.html">Nutzungsbedingungen</a>. Bestellen und Zahlungsdaten
+                geben Sie nicht hier ein, sondern in PraxisSlot selbst und bei unserem Zahlungsdienstleister Mollie.
               </p>
             </div>
           </div>
