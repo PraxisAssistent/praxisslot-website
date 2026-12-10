@@ -174,8 +174,14 @@
       });
     };
 
+    var touchMeter = function () {
+      meter.classList.add('is-touched');
+      var hint = meter.querySelector('[data-meter-hint]');
+      if (hint) hint.classList.add('is-done');
+    };
     Array.prototype.forEach.call(tabs, function (t) {
       t.addEventListener('click', function () {
+        touchMeter();
         show(t.getAttribute('data-meter-tab'));
       });
     });
@@ -222,8 +228,68 @@
       out('[data-calc-hours]', Math.round(hours).toLocaleString('de-DE'));
       out('[data-calc-money]', euro(hours * fee));
       out('[data-calc-break]', String(Math.ceil(590 / perGap)));
+      Array.prototype.forEach.call(calc.querySelectorAll('input[type="range"]'), function (r) {
+        var min = parseFloat(r.min);
+        var max = parseFloat(r.max);
+        r.style.setProperty('--fill', ((parseFloat(r.value) - min) / (max - min)) * 100 + '%');
+      });
+      if (!reduce) {
+        Array.prototype.forEach.call(calc.querySelectorAll('.calc__big, [data-calc-money]'), function (el) {
+          el.classList.remove('is-bump');
+          void el.offsetWidth;
+          el.classList.add('is-bump');
+        });
+      }
+    };
+    var demoTimer = null;
+    var touchCalc = function () {
+      if (demoTimer) window.clearInterval(demoTimer);
+      demoTimer = null;
+      calc.classList.add('is-touched');
+      var hint = calc.querySelector('[data-calc-hint]');
+      if (hint) hint.classList.add('is-done');
+      var f = calc.querySelector('.calc__field.is-demo');
+      if (f) f.classList.remove('is-demo');
     };
     calc.addEventListener('input', update);
+    calc.addEventListener('pointerdown', touchCalc);
+    calc.addEventListener('keydown', function (e) {
+      if (e.target && e.target.type === 'range') touchCalc();
+    });
+
+    // Show once that the sliders are live: move the first slider up and back.
+    var demo = function () {
+      var input = calc.elements.cancel;
+      if (!input || calc.classList.contains('is-touched')) return;
+      var field = input.closest('.calc__field');
+      var start = parseFloat(input.value);
+      var steps = [2.5, 3, 3.5, 4, 4, 3.5, 3, 2.5, start];
+      var i = 0;
+      field.classList.add('is-demo');
+      demoTimer = window.setInterval(function () {
+        if (i >= steps.length) {
+          window.clearInterval(demoTimer);
+          demoTimer = null;
+          field.classList.remove('is-demo');
+          return;
+        }
+        input.value = String(steps[i]);
+        update();
+        i += 1;
+      }, 260);
+    };
+    if (!reduce && 'IntersectionObserver' in window) {
+      var co = new IntersectionObserver(
+        function (entries) {
+          if (entries[0].isIntersecting) {
+            co.disconnect();
+            window.setTimeout(demo, 700);
+          }
+        },
+        { threshold: 0.6 }
+      );
+      co.observe(calc);
+    }
     calc.addEventListener('submit', function (e) {
       e.preventDefault();
     });
