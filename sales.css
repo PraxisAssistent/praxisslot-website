@@ -1212,6 +1212,8 @@
   box-shadow: 0 40px 70px -30px rgba(34, 37, 42, 0.6);
 }
 .phone img {
+  width: 100%;
+  height: auto;
   border-radius: 26px;
 }
 .phone--up {
@@ -2013,4 +2015,9 @@
   .s-remind__grid {
     grid-template-columns: 1fr;
   }
+}
+
+/* Every image keeps its aspect ratio (width/height attributes only reserve space). */
+:where(.sales) img {
+  height: auto;
 }
